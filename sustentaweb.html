@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SustentaWeb | Desarrollo Sustentable</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap');
+
+  :root{
+    --verde-jade:#00A86B;
+    --verde-jade-soft:#e3f5ec;
+    --verde-lima:#84CC16;
+    --verde-lima-soft:#f1f8df;
+    --azul-oscuro:#0F2547;
+    --azul-soft:#e8edf5;
+    --crema:#F7F5EF;
+    --crema-2:#FBF9F4;
+    --gris-texto:#33403A;
+    --gris-suave:#647269;
+    --blanco:#FFFFFF;
+    --borde:#e3e3da;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"Inter", "Segoe UI", Arial, sans-serif;
+    color:var(--gris-texto);
+    background:var(--crema);
+    line-height:1.7;
+  }
+  h1,h2,h3,h4,h5{
+    font-family:"Fraunces", Georgia, serif;
+    color:var(--azul-oscuro);
+    margin-top:0;
+    line-height:1.25;
+  }
+  p{margin:0 0 14px;}
+  a{color:var(--verde-jade); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  strong{color:var(--azul-oscuro);}
+
+  /* ---------- NAV ---------- */
+  header{
+    background:var(--azul-oscuro);
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 4px 16px rgba(0,0,0,.25);
+    border-bottom:3px solid var(--verde-lima);
+  }
+  .nav-inner{
+    max-width:1200px;
+    margin:0 auto;
+    padding:0 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+  }
+  .logo{
+    color:var(--blanco);
+    font-family:"Fraunces", serif;
+    font-weight:600;
+    font-size:1.35rem;
+    padding:14px 0;
+    letter-spacing:.3px;
+  }
+  .logo span{color:var(--verde-lima);}
+  nav{
+    overflow-x:auto;
+    -ms-overflow-style:none;
+    scrollbar-width:none;
+    max-width:100%;
+  }
+  nav::-webkit-scrollbar{display:none;}
+  nav ul{
+    list-style:none;
+    display:flex;
+    flex-wrap:nowrap;
+    margin:0;
+    padding:8px 0;
+    gap:2px;
+  }
+  nav ul li{margin:0; flex:0 0 auto;}
+  nav ul li a{
+    color:#cfd9e8;
+    font-size:.82rem;
+    font-weight:500;
+    padding:8px 12px;
+    border-radius:20px;
+    display:block;
+    white-space:nowrap;
+    transition:background .2s, color .2s;
+  }
+  nav ul li a:hover{
+    background:rgba(132,204,22,.18);
+    color:var(--blanco);
+    text-decoration:none;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(132,204,22,.25), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(0,168,107,.35), transparent 50%),
+      linear-gradient(150deg, var(--azul-oscuro) 0%, #123862 60%, var(--verde-jade) 130%);
+    color:var(--blanco);
+    padding:90px 20px 80px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height:40px;
+    background:var(--crema);
+    border-radius:60% 60% 0 0 / 100% 100% 0 0;
+  }
+  .hero .eyebrow{
+    display:inline-block;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    font-size:.75rem;
+    font-weight:600;
+    color:var(--verde-lima);
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.25);
+    padding:6px 16px;
+    border-radius:30px;
+    margin-bottom:18px;
+  }
+  .hero h1{color:var(--blanco); font-size:2.7rem; margin-bottom:14px; font-weight:600;}
+  .hero p{font-size:1.12rem; max-width:680px; margin:0 auto; opacity:.92;}
+
+  /* ---------- SECTIONS ---------- */
+  main{max-width:1100px; margin:0 auto; padding:10px 20px 0;}
+  section{
+    padding:56px 0;
+    position:relative;
+  }
+  section + section{border-top:1px solid var(--borde);}
+  section h2{
+    font-size:1.9rem;
+    font-weight:600;
+    margin-bottom:8px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  section h2::before{
+    content:"";
+    flex:0 0 auto;
+    width:34px;
+    height:34px;
+    border-radius:10px;
+    background:linear-gradient(135deg, var(--verde-jade), var(--verde-lima));
+  }
+  section h3{
+    font-size:1.22rem;
+    color:var(--verde-jade);
+    font-weight:600;
+    margin-top:30px;
+    margin-bottom:8px;
+  }
+  section h4{font-weight:600; font-size:1.08rem;}
+  section h5{
+    font-weight:600;
+    font-size:1rem;
+    color:var(--verde-jade);
+    margin-bottom:6px;
+  }
+
+  /* alternating tint for every other top-level section, skip nested ones */
+  main > section:nth-of-type(even){
+    background:var(--crema-2);
+    margin:0 -20px;
+    padding:56px 20px;
+    border-top:none;
+  }
+  main > section:nth-of-type(even) + section{border-top:none;}
+
+  .placeholder{
+    background:var(--blanco);
+    border:1px solid var(--borde);
+    border-left:4px solid var(--verde-lima);
+    border-radius:10px;
+    padding:18px 22px;
+    color:var(--gris-suave);
+    margin:12px 0 18px;
+    box-shadow:0 1px 3px rgba(15,37,71,.05);
+  }
+  .placeholder strong{color:var(--azul-oscuro); font-style:normal;}
+
+  .card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
+    gap:20px;
+    margin-top:18px;
+  }
+  .card{
+    background:var(--blanco);
+    border-radius:14px;
+    padding:22px 22px 20px;
+    box-shadow:0 1px 3px rgba(15,37,71,.06);
+    border:1px solid var(--borde);
+    border-top:4px solid var(--verde-jade);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 24px rgba(15,37,71,.10);
+  }
+  .card h4{margin:0 0 10px; color:var(--azul-oscuro); font-size:1.12rem;}
+  .card h5{margin:0 0 6px;}
+
+  /* timeline */
+  .timeline{
+    position:relative;
+    margin:34px 0 10px;
+    padding-left:36px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:6px; top:4px; bottom:4px;
+    width:2px;
+    background:linear-gradient(to bottom, var(--verde-lima), var(--verde-jade), var(--azul-oscuro));
+  }
+  .timeline-item{
+    position:relative;
+    margin-bottom:30px;
+    background:var(--blanco);
+    border:1px solid var(--borde);
+    border-radius:10px;
+    padding:14px 18px;
+  }
+  .timeline-item::before{
+    content:"";
+    position:absolute;
+    left:-36px;
+    top:18px;
+    width:13px;
+    height:13px;
+    border-radius:50%;
+    background:var(--verde-lima);
+    border:3px solid var(--crema);
+    box-shadow:0 0 0 2px var(--azul-oscuro);
+  }
+  .timeline-item .year{
+    display:inline-block;
+    font-family:"Fraunces", serif;
+    font-weight:600;
+    color:var(--azul-oscuro);
+    margin-bottom:4px;
+  }
+  .timeline-item p{margin-bottom:0;}
+
+  /* tables */
+  table{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    margin:15px 0;
+    background:#fff;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 1px 3px rgba(15,37,71,.06);
+  }
+  table th, table td{
+    border-bottom:1px solid var(--borde);
+    padding:11px 14px;
+    text-align:left;
+    font-size:.95rem;
+  }
+  table th{
+    background:var(--azul-oscuro);
+    color:#fff;
+    font-family:"Fraunces", serif;
+    font-weight:600;
+    letter-spacing:.2px;
+  }
+  table tr:last-child td{border-bottom:none;}
+  table tr:nth-child(even) td{background:var(--verde-jade-soft);}
+
+  /* visión sistémica diagram-ish */
+  .sistema-esferas{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    margin-top:22px;
+  }
+  .esfera{
+    flex:1;
+    min-width:220px;
+    border-radius:16px;
+    padding:24px;
+    color:#fff;
+    box-shadow:0 6px 18px rgba(15,37,71,.10);
+  }
+  .esfera.ambiental{background:linear-gradient(160deg, var(--verde-jade), #00794d);}
+  .esfera.economica{background:linear-gradient(160deg, #16335e, var(--azul-oscuro));}
+  .esfera.social{background:linear-gradient(160deg, #a3e635, var(--verde-lima)); color:var(--azul-oscuro);}
+
+  /* energia / esferas planeta grid — distinto look frente a .card */
+  .tipos-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:18px;
+    margin-top:18px;
+  }
+  .tipo-box{
+    background:var(--azul-soft);
+    border-radius:0 14px 14px 0;
+    padding:18px 20px;
+    border-left:4px solid var(--azul-oscuro);
+  }
+  .tipo-box h4{margin-top:0;color:var(--azul-oscuro);}
+
+  /* Estilos para el Glosario de Conceptos */
+  .glosario-lista {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.08);
+  }
+  .glosario-termino {
+    margin-bottom: 20px;
+    border-bottom: 1px inset #eee;
+    padding-bottom: 15px;
+  }
+  .glosario-termino:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .glosario-termino dt {
+    font-weight: bold;
+    color: var(--verde-jade);
+    font-size: 1.15rem;
+    margin-bottom: 5px;
+  }
+  .glosario-termino dd {
+    margin-left: 0;
+    color: var(--gris-texto);
+  }
+
+  #glosario .card{
+    border-top:none;
+    border-left:3px solid var(--verde-lima);
+    border-radius:6px;
+    padding:16px 18px;
+    box-shadow:none;
+    background:var(--blanco);
+  }
+  #glosario .card:hover{transform:none; box-shadow:0 4px 12px rgba(15,37,71,.08);}
+  #glosario .card h4{
+    font-family:"Inter", sans-serif;
+    font-weight:600;
+    font-size:1rem;
+    color:var(--verde-jade);
+    text-transform:uppercase;
+    letter-spacing:.4px;
+  }
+  #glosario .card p{font-size:.93rem; margin-bottom:0; color:var(--gris-suave);}
+
+  /* Estilos para Contenedor de Video (Previews) */
+  .video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* Relación de aspecto 16:9 */
+    height: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #000;
+    margin-bottom: 12px;
+  }
+  .video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  blockquote{
+    font-family:"Fraunces", serif;
+  }
+
+  footer{
+    background:var(--azul-oscuro);
+    color:#cfe0d8;
+    text-align:center;
+    padding:30px 20px;
+    font-size:.85rem;
+    border-top:3px solid var(--verde-lima);
+  }
+
+  @media(max-width:640px){
+    .hero{padding:70px 16px 64px;}
+    .hero h1{font-size:1.9rem;}
+    section{padding:38px 0;}
+    main > section:nth-of-type(even){padding:38px 16px; margin:0 -16px;}
+    section h2{font-size:1.5rem;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="logo">Sustenta<span>Web</span></div>
+    <nav>
+      <ul>
+        <li><a href="#linea-tiempo">Línea de Tiempo</a></li>
+        <li><a href="#vision-sistemica">Visión Sistémica</a></li>
+        <li><a href="#ecologia">Ecología</a></li>
+        <li><a href="#ecosistema">Ecosistema</a></li>
+        <li><a href="#biodiversidad">Biodiversidad</a></li>
+        <li><a href="#ciclos">Ciclos Biogeoquímicos</a></li>
+        <li><a href="#esferas">Esferas y Contaminación</a></li>
+        <li><a href="#servicios-ambientales">Servicios Ambientales</a></li>
+        <li><a href="#estrategias">Estrategias</a></li>
+        <li><a href="#principios">7 Principios</a></li>
+        <li><a href="#energia">Tipos de Energía</a></li>
+        <li><a href="#energia-sustentable">Energía Sustentable</a></li>
+        <li><a href="#industria-verde">Industria Verde</a></li>
+        <li><a href="#esr">ESR</a></li>
+        <li><a href="#productos-ecologicos">Productos Ecológicos</a></li>
+        <li><a href="#gestion-residuos">Gestión de Residuos</a></li>
+        <li><a href="#tecnicas-reciclado">Técnicas de Reciclado</a></li>
+        <li><a href="#consumo-responsable">Consumo Responsable</a></li>
+        <li><a href="#movilidad-sostenible">Movilidad Sostenible</a></li>
+        <li><a href="#huertos-azoteas">Huertos y Azoteas</a></li>
+        <li><a href="#produccion-limpia">Producción más Limpia</a></li>
+        <li><a href="#glosario">Glosario</a></li>
+        <li><a href="#apoyos-visuales">Videos</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <span class="eyebrow">Tlaltenango de Sánchez Román</span>
+  <h1>Desarrollo Sustentable</h1>
+  <p>Proyecto "SustentaWeb" — Sustentabilidad aplicada al contexto de Tlaltenango de Sánchez Román, Zacatecas.</p>
+</div>
+
+<main>
+
+  <!-- ================= LÍNEA DEL TIEMPO ================= -->
+  <section id="linea-tiempo">
+    <h2>Línea del tiempo del desarrollo sustentable</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <span class="year">1968 — Club de Roma </span>
+        <p>Científicos, académicos y políticos de 30 países se reúnen para analizar las modificaciones del medio ambiente y sensibilizar a los líderes políticos.</p>
+      </div>
+      <div class="timeline-item">
+        <span class="year">1971 — Reunión de Expertos en Founex</span>
+        <p>Un grupo de especialistas se reúne en Suiza para redactar el documento marco que serviría de base para la posterior conferencia de Estocolmo.</p>
+      </div>
+      <div class="timeline-item">
+        <span class="year">1972 — Conferencia de Estocolmo y Los Límites del Crecimiento</span>
+        <p>Se celebra la Conferencia de las Naciones Unidas sobre el Medio Humano (dando origen a la Declaración de Estocolmo) y coincide con la publicación del libro "Los límites del crecimiento".</p>
+      </div>
+      <div class="timeline-item">
+        <span class="year">1983 — Creación de la Comisión Brundtland</span>
+        <p>La ONU establece la Comisión Mundial sobre el Medio Ambiente y Desarrollo bajo el cargo de Gro Harlem Brundtland para iniciar tres años de estudios y debates globales.</p>
+      </div>
+      <div class="timeline-item">
+        <span class="year">1987 — Publicación del Informe "Nuestro Futuro Común"</span>
+        <p>Culminan los trabajos de la comisión con la presentación del reporte que define y propone formalmente el concepto de desarrollo sustentable</p>
+      </div>
+      <div class="timeline-item">
+        <span class="year">1992 — Celebración de la Cumbre de la Tierra"</span>
+        <p>Se realiza la conferencia de Río de Janeiro, Brasil, logrando la entrada en vigencia y consolidación de la definición de desarrollo sustentable.</p>
+      </div>
+      <div class="timeline-item">
+        <span class="year">2002 — Proclamación del Decenio de la Educación</span>
+        <p>Las Naciones Unidas aprueban la resolución que declara el periodo 2005-2015 como el "Decenio de la Educación para el Desarrollo Sustentable", bajo la rectoría de la UNESCO</p>
+      </div>
+      <div class="timeline-item">
+        <span class="year">2005 — Plazo de Integración Gubernamental</span>
+        <p>Fecha límite en la que se invita a los gobiernos del mundo a incorporar las medidas del decenio educativo en sus respectivas estrategias públicas.</p>
+      </div>
+      <div class="timeline-item">
+        <span class="year">2015 — Adopción de la Agenda 2030 y los ODS</span>
+        <p>Al concluir el ciclo de los Objetivos del Milenio y el decenio educativo de la UNESCO, la ONU aprueba la Agenda 2030 para el Desarrollo Sostenible, estableciendo los 17 Objetivos de Desarrollo Sostenible (ODS) enfocados en erradicar la pobreza, proteger el planeta y asegurar la prosperidad.</p>
+      </div>
+      <div class="timeline-item">
+        <span class="year">diciembre 2015 — Firma del Acuerdo de París</span>
+        <p>Durante la COP21 se aprueba este histórico tratado vinculante sobre el cambio climático con el objetivo central de limitar el calentamiento global muy por debajo de los 2 °C (preferiblemente a 1.5 °C) en comparación con los niveles preindustriales.</p>
+      </div>
+      <div class="timeline-item">
+        <span class="year">2018 — Auge de la Movilización Ciudadana Global y el "Green Deal"</span>
+        <p>Movimientos juveniles internacionales (como Fridays For Future) transforman la concienciación ambiental pública. En paralelo, la Unión Europea lanza el Pacto Verde Europeo (Green Deal) con la ambición de convertir al continente en el primero climáticamente neutro.</p>
+      </div>
+      <div class="timeline-item">
+        <span class="year">2020 — Declaraciones de Emergencia Climática y Planes de Recuperación Verde</span>
+        <p>Tras los impactos globales de la pandemia de COVID-19, las agendas internacionales vinculan la reactivación económica al desarrollo sostenible y se promulgan leyes transicionales clave (como metas jurídicas de neutralidad climática fijadas para el 2050).</p>
+      </div>
+      <div class="timeline-item">
+        <span class="year">2023 — Balance Mundial (Global Stocktake) y COP28 de Dubái</span>
+        <p>Al alcanzarse la mitad del camino hacia el año 2030, la ONU evalúa el progreso de los ODS y del Acuerdo de París, haciendo un llamado urgente a acelerar las metas ante retrasos globales, logrando en la COP28 el compromiso inédito de iniciar una transición para dejar atrás los combustibles fósiles (transitioning away).</p>
+      </div>
+      <div class="timeline-item">
+        <span class="year">2025 — Enfoque en la Triple Crisis Mundial y Tecnologías Limpias</span>
+        <p>Las políticas globales se centran rigurosamente en combatir la "triple crisis climática" (cambio climático, pérdida de biodiversidad y contaminación por plásticos) mediante regulaciones estrictas de economía circular y una transformación ética en los sectores industriales y educativos orientada a la descarbonización profunda.</p>
+      </div>
+     
+    </div>
+  </section>
+
+  <!-- ================= VISIÓN SISTÉMICA ================= -->
+  <section id="vision-sistemica">
+    <h2>Visión sistémica de la sustentabilidad</h2>
+    <h3>¿Qué es la visión sistémica?</h3>
+    <p class="placeholder">La visión sistémica es, explicada de forma sencilla, la capacidad de ver el mundo no como una colección de partes aisladas, sino como un todo interconectado. Imagina que es como mirar un bosque en lugar de concentrarte en un solo árbol: entiendes que lo que le pasa a las raíces de un árbol afecta al suelo, al agua, a las plantas y a los animales que viven alrededor. En el contexto del desarrollo sustentable, significa que no puedes mover una pieza (como la economía) sin que se generen impactos en las demás (la sociedad y la naturaleza).</p>
+
+    <div class="sistema-esferas">
+      <div class="esfera ambiental">
+        <h3 style="color:#fff;">Dimensión ambiental</h3>
+        <p>Es la que se encarga de cuidar la "casa". Su objetivo es garantizar que las actividades humanas no destruyan los ecosistemas ni agoten los recursos naturales, como el agua, el aire limpio y el suelo. Consiste en entender que la naturaleza tiene límites y tiempos de regeneración específicos que debemos respetar obligatoriamente si queremos que las futuras generaciones sigan contando con ellos.</p>
+      </div>
+      <div class="esfera economica">
+        <h3 style="color:#fff;">Dimensión económica</h3>
+        <p>Es la que define cómo gestionamos los recursos financieros y materiales. No se enfoca en generar dinero o acumular riqueza a toda costa, sino en crear un sistema comercial y financiero que sea viable, eficiente y que distribuya las ganancias de manera justa. La clave de este eje es que el crecimiento financiero debe ocurrir respetando los límites de la naturaleza y sin explotar a los trabajadores.</p>
+      </div>
+      <div class="esfera social">
+        <h3>Dimensión social</h3>
+        <p>Es la que se centra en las personas y su bienestar colectivo. Busca que el desarrollo sea justo y equitativo para todos, promoviendo la erradicación de la pobreza, el acceso a la salud, la educación de calidad, una vivienda digna y la igualdad de oportunidades. Plantea directamente que es imposible tener un planeta verdaderamente sano si las sociedades que habitan en él sufren de exclusión, injusticia o desnutrición.</p>
+      </div>
+    </div>
+  <h3>Interacción entre dimensiones</h3>
+    
+    <div class="card-grid">
+      <!-- Económica + Social -->
+      <div class="card" style="border-top-color: var(--azul-oscuro);">
+        <h4>Económica + Social = Lo Equitativo</h4>
+        <p>Cuando la economía y la sociedad interactúan correctamente, se busca la justicia social. Significa que el crecimiento económico y las ganancias de las empresas no se quedan en manos de unos pocos, sino que se traducen en salarios dignos, empleos seguros, oportunidades iguales y erradicación de la pobreza. Una relación es equitativa cuando la riqueza generada financia el bienestar de la gente.</p>
+      </div>
+
+      <!-- Económica + Ambiental -->
+      <div class="card" style="border-top-color: var(--verde-jade);">
+        <h4>Económica + Ambiental = Lo Viable</h4>
+        <p>Esta interacción cuida que las actividades comerciales y el desarrollo financiero sean técnicamente posibles y realistas sin destruir el entorno. Significa que los procesos industriales, el consumo de energía y la producción de bienes se diseñan respetando los límites de la naturaleza (por ejemplo, invirtiendo en ecotecnologías o reciclaje masivo) para que el negocio pueda seguir operando en el futuro sin quedarse sin materias primas.</p>
+      </div>
+
+      <!-- Social + Ambiental -->
+      <div class="card" style="border-top-color: var(--verde-lima);">
+        <h4>Social + Ambiental = Lo Vivible</h4>
+        <p>Aquí se cruza la calidad de vida de las personas con la salud del planeta. Una interacción es vivible cuando los seres humanos tienen garantizado un entorno sano y seguro para desarrollarse: aire limpio para respirar, agua potable accesible, espacios verdes y alimentos libres de contaminantes. Se enfoca en que la preservación de la naturaleza asegure la supervivencia y el bienestar humano en el día a día.</p>
+      </div>
+    </div>
+
+    <!-- Intersección Perfecta y Conclusión -->
+    <div class="card" style="border-top-color: var(--azul-oscuro); margin-top: 20px; background: linear-gradient(to right, #ffffff, #f1f7f3);">
+      <h4>La intersección perfecta: Lo Sostenible</h4>
+      <p>Cuando logras alinear las tres dimensiones al mismo tiempo, surge el <strong>Desarrollo Sostenible</strong>.</p>
+      
+      <h5 style="margin: 15px 0 5px 0; font-family: Georgia, serif; color: var(--azul-oscuro); font-size: 1.1rem;">¿Cómo funciona la triple interacción?</h5>
+      <p>Un proyecto o una acción es sostenible únicamente si genera estabilidad financiera (Económico), mejora la vida de las personas de la comunidad (Social) y no daña ni agota los ecosistemas (Ambiental). Si una de las tres patas de la mesa falla, el sistema entero se desmorona a largo plazo.</p>
+    </div>
+   <h3>Indicadores de México por dimensión</h3>
+    <table>
+      <tr>
+        <th>Dimensión</th>
+        <th>Indicador</th>
+        <th>Descripción Breve</th>
+        <th>Dato</th>
+        <th>Fuente (INEGI, SEMARNAT, CONEVAL, etc.)</th>
+      </tr>
+      <tr>
+        <td>Ambiental</td>
+        <td>Tasa de Deforestación Bruta o Pérdida de Cobertura Forestal Arórea.</td>
+        <td>Mide la cantidad de hectáreas de bosques, selvas y vegetación natural que se pierden de forma definitiva al año debido a incendios, tala ilegal, agricultura y expansión urbana.</td>
+        <td>México pierde en promedio más de 200,000 hectáreas de cobertura forestal al año, concentrándose la mayor gravedad en las zonas de selva del sureste del país.</td>
+        <td>Comisión Nacional Forestal (CONAFOR)</td>
+      </tr>
+      <tr>
+        <td>Económica</td>
+        <td>Producto Interno Neto Ajustado Ambientalmente (PINE) o "PIB Verde".</td>
+        <td>Evalúa de manera integral cuántas personas no tienen los ingresos económicos suficientes para cubrir sus necesidades básicas y, simultáneamente, presentan al menos una carencia social esencial (falta de acceso a salud, educación, seguridad social, vivienda o alimentación).</td>
+        <td>En la última medición nacional integral oficial, el 36.3% de la población mexicana se encontraba en situación de pobreza multidimensional (lo que equivale aproximadamente a 46.8 millones de personas).</td>
+        <td>Consejo Nacional de Evaluación de la Política de Desarrollo Social (CONEVAL).</td>
+      </tr>
+      <tr>
+        <td>Social</td>
+        <td>Porcentaje de Población en Situación de Pobreza Multidimensional.</td>
+        <td>Evalúa de manera integral cuántas personas no tienen los ingresos económicos suficientes para cubrir sus necesidades básicas y, simultáneamente, presentan al menos una carencia social esencial (falta de acceso a salud, educación, seguridad social, vivienda o alimentación).</td>
+        <td>En la última medición nacional integral oficial, el 36.3% de la población mexicana se encontraba en situación de pobreza multidimensional (lo que equivale aproximadamente a 46.8 millones de personas).</td>
+        <td>Consejo Nacional de Evaluación de la Política de Desarrollo Social (CONEVAL).</td>
+      </tr>
+      
+    </table>
+
+    <h3>Estrategias de sustentabilidad por dimensión</h3>
+    
+    <!-- ================= DIMENSIÓN AMBIENTAL ================= -->
+    <div class="card" style="border-top-color: var(--verde-jade); margin-bottom: 20px;">
+      <h4 style="color: var(--verde-jade); font-size: 1.3rem; border-bottom: 2px solid #eee; padding-bottom: 5px;">Dimensión Ambiental</h4>
+      
+      <div style="margin-top: 15px;">
+        <h5>1. Optimizar el uso del agua</h5>
+        <p>Colocar una cubeta en la regadera mientras sale el agua caliente para usarla después en el baño o regar plantas, y reparar inmediatamente cualquier gotera en llaves o sanitarios.</p>
+      </div>
+      
+      <div style="margin-top: 15px;">
+        <h5>2. Reducir plásticos de un solo uso</h5>
+        <p>Cambiar las bolsas plásticas del supermercado por bolsas de tela reutilizables, y llevar un termo propio para el café o agua en lugar de comprar botellas desechables.</p>
+        </div>
+      
+      <div style="margin-top: 15px;">
+        <h5>3. Desconexión de "vampiros" energéticos</h5>
+        <p>Desconectar los cargadores de celular, pantallas, microondas y electrodomésticos cuando no se estén usando, ya que siguen consumiendo energía pasiva (apagados pero enchufados).</p>
+      </div>
+    </div>
+
+    <!-- ================= DIMENSIÓN ECONÓMICA ================= -->
+    <div class="card" style="border-top-color: var(--azul-oscuro); margin-bottom: 20px;">
+      <h4 style="color: var(--azul-oscuro); font-size: 1.3rem; border-bottom: 2px solid #eee; padding-bottom: 5px;">Dimensión Económica</h4>
+      
+      <div style="margin-top: 15px;">
+        <h5>1. Consumo responsable y planificado</h5>
+        <p>Hacer una lista de compras estricta antes de ir al súper para evitar comprar cosas innecesarias por impulso, reduciendo el desperdicio de alimentos y cuidando tu cartera.</p>
+      </div>
+      
+      <div style="margin-top: 15px;">
+        <h5>2. Invertir en ecotécnias domésticas</h5>
+        <p>Cambiar paulatinamente los focos de la casa por iluminación LED, e instalar llaves ahorradoras de agua. Aunque representan un gasto inicial, disminuyen drásticamente los costos de los recibos de luz y agua a mediano plazo.</p>
+      </div>
+      
+      <div style="margin-top: 15px;">
+        <h5>3. Reparar antes de desechar</h5>
+        <p>Adoptar la costumbre de mandar a arreglar los zapatos, la ropa, los electrodomésticos o los dispositivos electrónicos en lugar de comprar uno nuevo al primer fallo, extendiendo la vida útil de las cosas.</p>
+      </div>
+    </div>
+
+    <!-- ================= DIMENSIÓN SOCIAL ================= -->
+    <div class="card" style="border-top-color: var(--verde-lima); margin-bottom: 20px;">
+      <h4 style="color: var(--verde-lima); font-size: 1.3rem; border-bottom: 2px solid #eee; padding-bottom: 5px;">Dimensión Social</h4>
+      
+      <div style="margin-top: 15px;">
+        <h5>1. Comprar a productores locales</h5>
+        <p>Adquirir los alimentos en el mercado local, tianguis o tienditas de la esquina en lugar de las grandes cadenas comerciales. Esto apoya directamente la economía de las familias de tu comunidad.</p>
+      </div>
+      
+      <div style="margin-top: 15px;">
+        <h5>2. Fomentar la movilidad compartida o activa></h5>
+        <p>Caminar o usar la bicicleta para trayectos cortos dentro del vecindario. Si vas al trabajo o a la escuela, puedes organizarte con vecinos o compañeros para compartir el automóvil (carpooling).</p>
+      </div>
+      
+      <div style="margin-top: 15px;">
+        <h5>3. Donar y reutilizar en comunidad</h5>
+        <p>En lugar de tirar a la basura la ropa, libros, juguetes o muebles que ya no usas pero están en buen estado, dónalos a albergues, centros comunitarios o regálalos a vecinos que los necesiten.</p>
+      </div>
+    </div>
+
+  <!-- ================= ECOLOGÍA ================= -->
+  <section id="ecologia">
+    <h2>¿Qué es la ecología?</h2>
+    <p class="placeholder">La ecología es la ciencia que estudia las relaciones de los seres vivos entre sí y con el entorno que los rodea (su medio ambiente). El término proviene del griego oikos (casa) y logos (estudio), por lo que literalmente significa "el estudio de nuestra casa". A diferencia de la biología general, que suele enfocarse en el funcionamiento interno de un organismo, la ecología analiza cómo los seres vivos afectan y son afectados por los factores bióticos (otros seres vivos, como plantas, animales y bacterias) y los factores abióticos (elementos sin vida, como el agua, el suelo, el clima, la luz solar y la temperatura).</p>
+  </section>
+
+ <!-- ================= ECOSISTEMA ================= -->
+  <section id="ecosistema">
+    <h2>El ecosistema</h2>
+    <h3>¿Qué es un ecosistema?</h3>
+    <p>Un ecosistema es la unidad funcional básica de la ecología. Se define como el sistema biológico formado por una comunidad de seres vivos (llamada biocenosis) que interactúan entre sí y con el entorno físico o químico sin vida (llamado biotopo) en el que habitan.</p>
+    <p>En palabras simples: es el lugar donde los animales, las plantas y los microorganismos conviven e interactúan estrechamente con elementos como el agua, el suelo y el clima.</p>
+    <p>Todo ecosistema, desde el más grande como un océano hasta el más pequeño como un charco de agua, está integrado obligatoriamente por dos grandes tipos de componentes o factores:</p>
+    
+    <h3>¿Qué lo compone?</h3>
+    <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+      
+      <!-- 1. Componentes Bióticos -->
+      <div class="card" style="border-top-color: var(--verde-jade);">
+        <h4>1. Componentes Bióticos (Factores con vida)</h4>
+        <p>Son todos los seres vivos que habitan en el ecosistema y las relaciones ecológicas que se establecen entre ellos. Para su estudio, se clasifican según la forma en que obtienen su energía y alimento dentro de la cadena alimenticia:</p>
+        
+        <ul style="padding-left: 20px; margin: 10px 0;">
+          <li style="margin-bottom: 10px;">
+            <strong>Productores (Autótrofos):</strong> Son los organismos capaces de fabricar su propio alimento a partir de sustancias inorgánicas. El principal ejemplo son las plantas, las algas y algunas bacterias, las cuales utilizan la luz del sol mediante la fotosíntesis para producir energía. Son la base de todo ecosistema.
+          </li>
+          <li style="margin-bottom: 10px;">
+            <strong>Consumidores (Heterótrofos):</strong> Son los seres vivos que no pueden fabricar su alimento y necesitan consumir a otros para obtener energía. Se dividen en:
+            <ul style="padding-left: 15px; margin-top: 5px; list-style-type: circle;">
+              <li><em>Consumidores primarios:</em> Animales herbívoros que se alimentan directamente de los productores (ej. un conejo, un venado).</li>
+              <li><em>Consumidores secundarios:</em> Animales carnívoros que se alimentan de los herbívoros (ej. una serpiente, un zorro).</li>
+              <li><em>Consumidores terciarios o depredadores:</em> Carnívoros que se alimentan de otros carnívoros (ej. un águila, un jaguar).</li>
+            </ul>
+          </li>
+          <li style="margin-bottom: 10px;">
+            <strong>Descomponedores (Saprofitos):</strong> Son los microorganismos (principalmente hongos y bacterias) que se encargan de degradar y reciclar la materia orgánica muerta (hojas secas, cadáveres, excrementos). Transforman estos desechos en nutrientes inorgánicos que vuelven al suelo, permitiendo que los productores los usen de nuevo.
+          </li>
+        </ul>
+      </div>
+
+      <!-- 2. Componentes Abióticos -->
+      <div class="card" style="border-top-color: var(--azul-oscuro);">
+        <h4>2. Componentes Abióticos (Factores sin vida)</h4>
+        <p>Son los elementos físicos, químicos y geográficos del entorno que determinan las condiciones de supervivencia para los seres vivos. Aunque no tienen vida, sin ellos la biocenosis no podría existir:</p>
+        
+        <ul style="padding-left: 20px; margin: 10px 0;">
+          <li style="margin-bottom: 10px;">
+            <strong>Factores climáticos:</strong> Incluyen la luz solar (esencial para la fotosíntesis y para regular la temperatura del planeta), la temperatura (que limita qué especies pueden vivir en zonas frías o cálidas), las lluvias (humedad disponible) y el viento.
+          </li>
+          <li style="margin-bottom: 10px;">
+            <strong>Factores geográficos o topográficos:</strong> El relieve, la altitud, la latitud y la orientación del terreno, los cuales modifican el clima local y la disponibilidad de recursos.
+          </li>
+          <li style="margin-bottom: 10px;">
+            <strong>Factores químicos y del sustrato:</strong>
+            <ul style="padding-left: 15px; margin-top: 5px; list-style-type: circle;">
+              <li><em>El agua:</em> Indispensable para todos los procesos celulares y vitales.</li>
+              <li><em>El suelo:</em> Su estructura, minerales, porosidad y nivel de pH que determinan qué plantas pueden crecer.</li>
+              <li><em>Los gases atmosféricos:</em> Como el oxígeno necesario para la respiración y el dióxido de carbono indispensable para la fotosíntesis.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <h3>¿Cómo interactúan?</h3>
+    <p>Los componentes de un ecosistema no están estáticos. Interactúan constantemente a través de un flujo unidireccional de energía (que entra en forma de luz solar, pasa por los seres vivos y se disipa como calor) y un ciclo continuo de la materia (donde los elementos químicos viajan del suelo o el agua a las plantas, luego a los animales y finalmente regresan a la tierra gracias a los descomponedores).</p>
+  </section>
+
+  <!-- ================= BIODIVERSIDAD ================= -->
+  <section id="biodiversidad">
+    <h2>Biodiversidad</h2>
+    <p>La <strong>biodiversidad</strong> (o diversidad biológica) es la inmensa variedad de seres vivos que habitan en el planeta, así como los patrones naturales que la conforman. No se trata solo de contar cuántas especies de animales o plantas existen; abarca la complejidad de la vida en todas sus escalas.</p>
+    
+    <h3>Niveles fundamentales de la biodiversidad</h3>
+    <p>Para entenderla correctamente, los científicos la dividen en tres niveles o dimensiones fundamentales:</p>
+
+    <div class="card-grid">
+      <!-- Nivel 1 -->
+      <div class="card">
+        <h4>1. Diversidad Genética</h4>
+        <p>Es la variedad de información genética (los genes) que existe entre los individuos de una <strong>misma especie</strong>. Gracias a esta diversidad, no todos los seres humanos somos idénticos, ni todos los perros o plantas de maíz son iguales.</p>
+        <p><strong>Por qué importa:</strong> Funciona como un escudo de supervivencia. Si una enfermedad o un cambio climático drástico afecta a una población, asegura que algunos individuos tengan variaciones que los hagan resistentes, evitando la extinción.</p>
+      </div>
+
+      <!-- Nivel 2 -->
+      <div class="card">
+        <h4>2. Diversidad de Especies</h4>
+        <p>Es el nivel más conocido. Se refiere a la cantidad y variedad de <strong>especies distintas</strong> (plantas, animales, hongos, bacterias y protozoarios) que viven en una región o en todo el planeta.</p>
+        <p><strong>Por qué importa:</strong> Cada especie cumple una función única dentro de su entorno (como la polinización o el control de poblaciones). La pérdida de una sola especie puede desencadenar un efecto dominó que desestabilice a muchas otras.</p>
+      </div>
+
+      <!-- Nivel 3 -->
+      <div class="card">
+        <h4>3. Diversidad de Ecosistemas</h4>
+        <p>Es la variedad de <strong>comunidades e interacciones</strong> que los seres vivos forman con los entornos físicos en los que habitan. Incluye la existencia de desiertos, selvas, bosques, humedales y arrecifes.</p>
+        <p><strong>Por qué importa:</strong> Cada ecosistema provee servicios ambientales únicos y vitales para el ser humano, como la purificación del agua, la regulación del clima global, la producción de oxígeno y la fertilidad de los suelos.</p>
+      </div>
+    </div>
+
+    <h3>¿Por qué es crucial la biodiversidad?</h3>
+    <p>La biodiversidad es el sistema de soporte vital de la Tierra. De ella obtenemos de forma directa todo lo que necesitamos para sobrevivir: alimentos, materias primas, medicinas esenciales (muchas plantas contienen los principios activos de los fármacos actuales) y resiliencia climática.</p>
+
+    <blockquote style="background: #fff; border-left: 4px solid var(--verde-lima); padding: 15px 20px; margin: 20px 0; border-radius: 0 8px 8px 0; box-shadow: 0 2px 6px rgba(0,0,0,.05);">
+      <strong>Dato sobre México:</strong> Nuestro país es considerado un <strong>país megadiverso</strong>. Esto significa que forma parte de un selecto grupo de menos de 20 naciones que, en conjunto, albergan casi el 70% de la diversidad de especies del planeta, debido a nuestra compleja topografía, variedad de climas e historia evolutiva.
+    </blockquote>
+  </section>
+
+  <!-- ================= CICLOS BIOGEOQUÍMICOS ================= -->
+  <section id="ciclos">
+    <h2>Ciclos biogeoquímicos</h2>
+    <p>Los <strong>ciclos biogeoquímicos</strong> son los movimientos e intercambios continuos de elementos químicos esenciales (como el agua, el carbono, el nitrógeno, el fósforo y el oxígeno) entre los seres vivos (bio) y el entorno geológico de la Tierra (geo), a través de una serie de procesos químicos.</p>
+    <p>En palabras sencillas: es el sistema de reciclaje natural del planeta. Como la cantidad de materia en la Tierra es finita y fija, la naturaleza necesita reutilizar los mismos átomos una y otra vez. Sin estos ciclos, los nutrientes se agotarían y la vida se detendría.</p>
+    
+    <h3>Tipos de Ciclos Biogeoquímicos</h3>
+    <p>Los ciclos se dividen en tres grandes categorías según dónde se encuentra su principal reserva o almacén:</p>
+
+    <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+      
+      <!-- 1. Ciclos Gaseosos -->
+      <div class="card" style="border-top-color: var(--verde-jade);">
+        <h4>1. Ciclos Gaseosos</h4>
+        <p>En estos ciclos, el elemento se distribuye principalmente en la atmósfera (el aire) y en los océanos. Son ciclos rápidos y globales.</p>
+        <ul style="padding-left: 20px; margin-top: 10px;">
+          <li style="margin-bottom: 12px;">
+            <strong>Ciclo del Carbono (C):</strong> Es la base de las moléculas orgánicas. Las plantas lo absorben de la atmósfera como dióxido de carbono (CO2) mediante la fotosíntesis para formar azúcares. Los animales lo consumen y lo devuelven al aire a través de la respiración. También se libera mediante la descomposición y la quema de combustibles fósiles.
+          </li>
+          <li style="margin-bottom: 12px;">
+            <strong>Ciclo del Nitrógeno (N):</strong> Es fundamental para formar proteínas y el ADN. Aunque el 78% del aire es nitrógeno gaseoso (N2), las plantas y animales no pueden respirarlo directamente. Bacterias especializadas en el suelo y en las raíces de algunas plantas lo "fijan" (lo transforman en amoníaco y nitratos) para que la vegetación pueda absorberlo. Luego pasa a los animales y regresa al suelo mediante los desechos y la descomposición.
+          </li>
+          <li style="margin-bottom: 5px;">
+            <strong>Ciclo del Oxígeno (O):</strong> Está íntimamente ligado al del carbono. Los seres vivos respiramos oxígeno (O2) y liberamos CO2. A su vez, las plantas absorben ese CO2 y, como desecho de la fotosíntesis, liberan oxígeno limpio de vuelta a la atmósfera.
+          </li>
+        </ul>
+      </div>
+
+      <!-- 2. Ciclos Sedimentarios -->
+      <div class="card" style="border-top-color: var(--azul-oscuro);">
+        <h4>2. Ciclos Sedimentarios</h4>
+        <p>En estos, el elemento se encuentra principalmente depositado en la corteza terrestre (rocas, suelo) y en los sedimentos marinos. Son ciclos mucho más lentos porque dependen de la erosión de las rocas.</p>
+        <ul style="padding-left: 20px; margin-top: 10px; list-style-type: square;">
+          <li>
+            <strong>Ciclo del Fósforo (P):</strong> Es un componente clave para la energía celular (ATP) y los huesos. No pasa por la atmósfera; se encuentra atrapado en las rocas de fosfato. La lluvia y la erosión desgastan las rocas, liberando el fósforo al suelo y al agua, donde es absorbido por las plantas, pasa a los animales y vuelve al suelo cuando estos mueren.
+          </li>
+        </ul>
+      </div>
+
+      <!-- 3. Ciclo Hidrológico -->
+      <div class="card" style="border-top-color: var(--verde-lima);">
+        <h4>3. Ciclo Hidrológico</h4>
+        <p>Involucra la circulación global del agua en sus distintas fases físicas a través de la biosfera.</p>
+        <ul style="padding-left: 20px; margin-top: 10px; list-style-type: square;">
+          <li>
+            <strong>Ciclo del Agua (H2O):</strong> Es el motor que mueve a todos los demás ciclos, sirviendo como medio de transporte para los nutrientes. El agua se evapora de los océanos por el calor del sol, se condensa en las nubes, cae en forma de precipitación (lluvia o nieve) y se infiltra en el suelo o corre por los ríos hasta volver al mar, reiniciando el proceso.
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <h3>¿Por qué son vitales para el Desarrollo Sustentable?</h3>
+    <p>Los ciclos biogeoquímicos demuestran la visión sistémica de la Tierra en su máxima expresión: todo está conectado. Las actividades humanas a gran escala alteran severamente la velocidad de estos procesos:</p>
+    
+    <div style="background: #fff; border-left: 4px solid #e11d48; padding: 15px 20px; margin-top: 15px; border-radius: 4px; box-shadow: 0 2px 6px rgba(0,0,0,.05);">
+      <p style="margin: 0; color: var(--gris-texto);">
+        Al quemar carbón y petróleo a un ritmo acelerado, el ser humano satura el ciclo del carbono, liberando más CO2 del que los árboles y océanos pueden absorber, lo que provoca el calentamiento global. Del mismo modo, el uso excesivo de fertilizantes artificiales rompe el equilibrio del ciclo del nitrógeno y fósforo, contaminando gravemente los cuerpos de agua dulce.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= ESFERAS Y CONTAMINACIÓN ================= -->
+  <section id="esferas">
+    <h2>Las tres esferas del planeta y formas de contaminación</h2>
+    <p>La Tierra funciona como un sistema integrado por tres capas o "esferas" físicas que interactúan constantemente y hacen posible la vida. Cada una de ellas sufre formas específicas de degradación debido a las actividades humanas:</p>
+    
+    <div class="tipos-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 20px;">
+      
+      <!-- 1. La Atmósfera -->
+      <div class="tipo-box">
+        <h4>1. La Atmósfera (La esfera de aire)</h4>
+        <p>Es la capa gaseosa que envuelve al planeta. Protege la vida absorbiendo la radiación ultravioleta y regulando la temperatura global.</p>
+        <p><strong>Formas de contaminación:</strong></p>
+        <ul style="padding-left: 20px; margin-top: 5px;">
+          <li style="margin-bottom: 8px;">
+            <strong>Emisión de Gases de Efecto Invernadero (GEI):</strong> La quema de combustibles fósiles (carbón, petróleo y gas), la industria y el transporte liberan cantidades masivas de dióxido de carbono, metano y óxido nitroso, provocando el calentamiento global.
+          </li>
+          <li style="margin-bottom: 8px;">
+            <strong>Material Particulado (PM2.5 y PM10):</strong> Polvo, hollín y cenizas suspendidas en el aire, generadas por fábricas, incendios y motores de combustión, que destruyen la calidad del aire urbano y causan enfermedades respiratorias.
+          </li>
+          <li style="margin-bottom: 8px;">
+            <strong>Lluvia Ácida:</strong> Liberación de dióxido de azufre y óxidos de nitrógeno por la actividad industrial. Al reaccionar con el agua de las nubes, forman ácidos que caen con la lluvia, acidificando suelos y destruyendo bosques.
+          </li>
+          <li>
+            <strong>Destrucción de la Capa de Ozono:</strong> Históricamente causada por los clorofluorocarburos (CFC), gases químicos usados en refrigeración que debilitan la capa que frena la radiación solar dañina.
+          </li>
+        </ul>
+      </div>
+
+      <!-- 2. La Hidrósfera -->
+      <div class="tipo-box">
+        <h4>2. La Hidrósfera (La esfera de agua)</h4>
+        <p>Incluye toda el agua del planeta en sus diferentes estados: océanos, mares, ríos, lagos, aguas subterráneas, hielo y nieve.</p>
+        <p><strong>Formas de contaminación:</strong></p>
+        <ul style="padding-left: 20px; margin-top: 5px;">
+          <li style="margin-bottom: 8px;">
+            <strong>Eutrofización:</strong> Provocada por el lavado de fertilizantes agrícolas (ricos en nitrógeno y fósforo) y aguas residuales hacia los ríos y lagos. Esto genera un crecimiento masivo de algas que agotan el oxígeno del agua, matando a los peces.
+          </li>
+          <li style="margin-bottom: 8px;">
+            <strong>Contaminación por Plásticos y Microplásticos:</strong> Desecho de toneladas de plástico en los océanos. Con el tiempo se fragmentan en partículas diminutas (microplásticos) que entran en la cadena alimenticia marina al ser ingeridos por los peces.
+          </li>
+          <li style="margin-bottom: 8px;">
+            <strong>Vertidos Industriales y Químicos:</strong> Descarga de metales pesados (como mercurio, plomo o cadmio), aceites, petróleo crudo (por derrames de buques) y sustancias tóxicas directas a los cuerpos de agua sin tratamiento previo.
+          </li>
+          <li>
+            <strong>Contaminación Térmica:</strong> Expulsión de agua a altas temperaturas por parte de plantas industriales o termoeléctricas hacia ríos o mares, alterando drásticamente el oxígeno disuelto y los ciclos de vida de las especies acuáticas.
+          </li>
+        </ul>
+      </div>
+
+      <!-- 3. La Litósfera -->
+      <div class="tipo-box">
+        <h4>3. La Litósfera (La esfera de tierra y suelo)</h4>
+        <p>Es la capa sólida más externa de la Tierra, que comprende la corteza terrestre y el suelo superficial donde crece la vegetación y se asientan las sociedades.</p>
+        <p><strong>Formas de contaminación:</strong></p>
+        <ul style="padding-left: 20px; margin-top: 5px;">
+          <li style="margin-bottom: 8px;">
+            <strong>Acumulación de Residuos Sólidos Urbanos e Industriales:</strong> La basura mal gestionada en vertederos a cielo abierto contamina la superficie del suelo, atrae plagas y altera permanentemente el paisaje natural.
+          </li>
+          <li style="margin-bottom: 8px;">
+            <strong>Lixiviados Químicos:</strong> Líquidos altamente tóxicos generados por la descomposición de la basura o desechos mineros que se filtran a través de las capas del suelo, envenenando la tierra y alcanzando los acuíferos subterráneos.
+          </li>
+          <li style="margin-bottom: 8px;">
+            <strong>Uso Intensivo de Agroquímicos:</strong> La aplicación excesiva de pesticidas, herbicidas y fertilizantes químicos altera el pH del suelo, elimina a los microorganismos benéficos y lo vuelve infértil a largo plazo.
+          </li>
+          <li>
+            <strong>Salinización y Desertificación:</strong> Malas prácticas de riego que acumulan sales en la superficie o la pérdida de cobertura vegetal por sobrepastoreo y deforestación, degradando el suelo fértil hasta convertirlo en tierra estéril y desértica.
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SERVICIOS AMBIENTALES ================= -->
+  <section id="servicios-ambientales">
+    <h2>Servicios ambientales</h2>
+    
+    <h3>¿Qué son los servicios ambientales?</h3>
+    <p>Los <strong>servicios ambientales</strong> (o servicios ecosistémicos) son todos aquellos beneficios tangibles e intangibles que los seres humanos obtenemos de manera directa o indirecta del correcto funcionamiento y los procesos naturales de los ecosistemas. La naturaleza actúa como un sistema de soporte vital que procesa materia y energía, brindándonos desde recursos indispensables para la supervivencia hasta estabilidad climática y bienestar cultural.</p>
+
+    <h3>Categorías globales (Marco MEA)</h3>
+    <p>De acuerdo con la Evaluación de los Ecosistemas del Milenio (MEA), estos servicios se dividen en cuatro grandes grupos:</p>
+    
+    <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px;">
+      <div class="card" style="border-top-color: var(--verde-jade); padding: 15px;">
+        <h5>Provisión</h5>
+        <p style="font-size: 0.95rem; margin: 0;">Beneficios materiales y tangibles que los ecosistemas producen y que la sociedad extrae directamente para su consumo o uso industrial (agua, madera, alimentos).</p>
+      </div>
+      <div class="card" style="border-top-color: var(--azul-oscuro); padding: 15px;">
+        <h5>Regulación</h5>
+        <p style="font-size: 0.95rem; margin: 0;">Procesos que mantienen la estabilidad ecológica, moderando o previniendo fenómenos extremos y alteraciones climáticas (captura de carbono, control de erosión).</p>
+      </div>
+      <div class="card" style="border-top-color: var(--verde-lima); padding: 15px;">
+        <h5>Soporte</h5>
+        <p style="font-size: 0.95rem; margin: 0;">Procesos básicos subyacentes indispensables para que existan todos los demás servicios. Sin ellos, los ecosistemas colapsan (formación de suelo, ciclos de nutrientes).</p>
+      </div>
+      <div class="card" style="border-top-color: #64748b; padding: 15px;">
+        <h5>Culturales</h5>
+        <p style="font-size: 0.95rem; margin: 0;">Beneficios intangibles y no materiales que enriquecen la calidad de vida, el esparcimiento, la recreación turística y la conexión espiritual.</p>
+      </div>
+    </div>
+
+    <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #ccc;">
+
+    <h3>Servicios ambientales de la localidad (Tlaltenango de Sánchez Román)</h3>
+    <p>Ecosistemas clave como el matorral xerófilo, el valle y los bosques templados de la <strong>Sierra de Morones</strong> proveen servicios vitales documentados en el municipio:</p>
+
+    <!-- Contenedor de bloques locales -->
+    <div style="display: flex; flex-direction: column; gap: 20px; margin-top: 20px;">
+      
+      <!-- 1. Provisión Local -->
+      <div class="card" style="border-left: 5px solid var(--verde-jade); border-top: none;">
+        <h4 style="color: var(--verde-jade); margin-bottom: 10px;">1. Servicios de Provisión Locales</h4>
+        <ul style="padding-left: 20px;">
+          <li style="margin-bottom: 8px;"><strong>Suministro hídrico del río Tlaltenango:</strong> Este río, que nace en la Sierra de Morones y es afluente del río Bolaños, pertenece a la región hidrológica nacional Lerma-Chapala-Santiago. Su ecosistema abastece de agua dulce vital a las comunidades, la agricultura y la ganadería del municipio.</li>
+          <li style="margin-bottom: 8px;"><strong>Polinización y producción de miel:</strong> La amplia diversidad de flora silvestre del semidesierto y de la sierra sostiene colonias de abejas nativas y melíferas. Gracias a este servicio natural, la región genera miel local de alta calidad.</li>
+          <li><strong>Plantas medicinales del semidesierto:</strong> El matorral xerófilo y las laderas de la sierra albergan especies vegetales como la gobernadora, el orégano, la manzanilla silvestre y la damiana, utilizadas históricamente por las comunidades para la medicina tradicional.</li>
+        </ul>
+      </div>
+
+      <!-- 2. Regulación Local -->
+      <div class="card" style="border-left: 5px solid var(--azul-oscuro); border-top: none;">
+        <h4 style="color: var(--azul-oscuro); margin-bottom: 10px;">2. Servicios de Regulación Locales</h4>
+        <ul style="padding-left: 20px;">
+          <li style="margin-bottom: 8px;"><strong>Captura de carbono en bosques de pino-encino:</strong> Los bosques templados localizados en la Sierra de Morones absorben activamente el dióxido de carbono (CO2) de la atmósfera. Esto ayuda a regular la temperatura local y amortigua los efectos del cambio climático en el sur de Zacatecas.</li>
+          <li style="margin-bottom: 8px;"><strong>Captación y regulación de lluvia:</strong> La cubierta forestal de la sierra actúa como una esponja natural. Durante lluvias intensas, reduce el riesgo de inundaciones en la cabecera municipal y recarga gradualmente los mantos freáticos y el río Tlaltenango.</li>
+          <li style="margin-bottom: 8px;"><strong>Control de erosión y protección de suelos:</strong> Las redes de raíces de los pastizales, arbustos y árboles de la sierra fijan mecánicamente el suelo en las laderas. Esto previene deslaves y evita la pérdida de tierra fértil que afectaría los caminos y cultivos locales.</li>
+          <li><strong>Control biológico de plagas:</strong> Las poblaciones de aves rapaces, murciélagos y reptiles nativos de la sierra regulan de forma natural las poblaciones de insectos y roedores. Esto disminuye las plagas agrícolas en las zonas rurales del municipio sin necesidad de utilizar agroquímicos.</li>
+        </ul>
+      </div>
+
+      <!-- 3. Soporte Local -->
+      <div class="card" style="border-left: 5px solid var(--verde-lima); border-top: none;">
+        <h4 style="color: var(--verde-lima); margin-bottom: 10px;">3. Servicios de Soporte Locales</h4>
+        <ul style="padding-left: 20px;">
+          <li style="margin-bottom: 8px;"><strong>Formación de suelo fértil:</strong> La deyección y descomposición natural de la materia orgánica vegetal y animal en los ecosistemas de la sierra y el valle genera los suelos fértiles indispensables para sustentar la agricultura tradicional (principalmente cultivos de maíz, frijol y chile) de las comunidades rurales.</li>
+          <li><strong>Reservorio de biodiversidad y recursos genéticos:</strong> La Sierra de Morones está calificada como una región terrestre prioritaria por la CONABIO. Resguarda especies endémicas de flora y fauna que representan un capital genético invaluable para la ciencia y la agricultura.</li>
+        </ul>
+      </div>
+
+      <!-- 4. Cultural Local -->
+      <div class="card" style="border-left: 5px solid #64748b; border-top: none;">
+        <h4 style="color: #64748b; margin-bottom: 10px;">4. Servicios Culturales Locales</h4>
+        <ul style="padding-left: 20px;">
+          <li style="margin-bottom: 8px;"><strong>Paisaje natural y recreación en la Barranca El Campanario:</strong> Las formaciones rocosas únicas, cascadas y la biodiversidad de la barranca ofrecen un espacio de recreación, descanso y conexión con la naturaleza para los habitantes y visitantes.</li>
+          <li><strong>Identidad y relación cultural:</strong> La comunidad de Los Sedanos mantiene viva una relación cultural profunda y un arraigo tradicional con este territorio geográfico.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+ <!-- ================= ESTRATEGIAS DE SUSTENTABILIDAD ================= -->
+  <section id="estrategias">
+    <h2>Estrategias de sustentabilidad</h2>
+    <p>Las <strong>estrategias para la preservación del desarrollo sustentable</strong> son acuerdos, planes, políticas y acciones diseñadas por gobiernos, organismos internacionales y comunidades para equilibrar el crecimiento económico, la inclusión social y la conservación del medio ambiente. Su objetivo principal es asegurar que el uso actual de los recursos naturales no comprometa la capacidad de las futuras generaciones para satisfacer sus propias necesidades.</p>
+    <p>Estas estrategias se implementan en tres niveles interconectados: global, estatal (o nacional) y local.</p>
+
+    <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 25px;">
+      
+      <!-- 1. Estrategias Globales -->
+      <div class="card" style="border-top-color: var(--verde-jade);">
+        <h4>1. Estrategias Globales</h4>
+        <p>Son acuerdos internacionales marco que establecen metas y directrices para que todos los países colaboren en la solución de problemas ambientales y sociales de escala planetaria.</p>
+        <ul style="padding-left: 20px; margin-top: 10px;">
+          <li style="margin-bottom: 8px;"><strong>Agenda 2030 (ONU):</strong> Un plan de acción global que incluye 17 Objetivos de Desarrollo Sostenible (ODS) para erradicar la pobreza, proteger el planeta y asegurar la prosperidad para el año 2030.</li>
+          <li style="margin-bottom: 8px;"><strong>Acuerdo de París:</strong> Un tratado internacional vinculante sobre el cambio climático cuyo objetivo es limitar el calentamiento mundial por debajo de los 2 grados Celsius (preferiblemente a 1.5) en comparación con los niveles preindustriales.</li>
+          <li><strong>Decenio de las Naciones Unidas sobre la Restauración de los Ecosistemas:</strong> Una iniciativa global para prevenir, detener y revertir la degradación de los ecosistemas en todos los continentes y océanos.</li>
+        </ul>
+      </div>
+
+      <!-- 2. Estrategias Estatales / Nacionales -->
+      <div class="card" style="border-top-color: var(--azul-oscuro);">
+        <h4>2. Estrategias Estatales / Nacionales (México)</h4>
+        <p>Son las leyes, programas institucionales y fondos presupuestarios que el gobierno federal y los gobiernos de los estados crean para adaptar los objetivos globales a la realidad de cada región.</p>
+        <ul style="padding-left: 20px; margin-top: 10px;">
+          <li style="margin-bottom: 8px;"><strong>Estrategia Nacional de Biodiversidad de México (ENBIOMEX):</strong> Plan nacional que guía las acciones del país para la conservación, el uso sustentable y el reparto justo de los beneficios derivados de la diversidad biológica.</li>
+          <li style="margin-bottom: 8px;"><strong>Programas de Pago por Servicios Ambientales (PSA) de la CONAFOR:</strong> Mecanismos financieros del gobierno mexicano que otorgan incentivos económicos directos a los dueños de terrenos forestales para asegurar la conservación de los bosques.</li>
+          <li><strong>Áreas Naturales Protegidas (ANP):</strong> Zonas del territorio nacional (como reservas de la biosfera o parques nacionales) sujetas a regímenes especiales de protección para preservar ambientes naturales y ecosistemas frágiles.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- 3. Estrategias Locales -->
+    <div class="card" style="border-top-color: var(--verde-lima); margin-top: 25px;">
+      <h4>3. Estrategias Locales (Aplicadas en Tlaltenango y la Sierra de Morones)</h4>
+      <p>Son las acciones concretas, acuerdos comunitarios y proyectos municipales que ejecutan directamente los habitantes, ejidatarios y autoridades locales en el territorio para proteger su entorno inmediato:</p>
+      
+      <ul style="padding-left: 20px; margin-top: 15px;">
+        <li style="margin-bottom: 12px;">
+          <strong>Acuerdos y brigadas comunitarias de reforestación:</strong> Proyectos locales enfocados en la plantación de especies nativas en zonas degradadas de la Sierra de Morones para recuperar la cobertura forestal de los bosques de pino-encino. Esto ayuda directamente a la recarga de los acuíferos subterráneos y del río Tlaltenango.
+        </li>
+        <li style="margin-bottom: 12px;">
+          <strong>Prevención y combate de incendios forestales:</strong> Organización de comités de vigilancia y brechas cortafuego por parte de ejidatarios de comunidades locales (como Los Sedanos) para proteger la biodiversidad de la sierra frente a la temporada de sequías, evitando la pérdida de la capa de tierra fértil.
+        </li>
+        <li style="margin-bottom: 12px;">
+          <strong>Ecoturismo y conservación comunitaria:</strong> Estrategias de manejo sustentable en sitios de alto valor paisajístico, como la Barranca El Campanario, donde se promueve el turismo de naturaleza regulado para generar ingresos económicos locales sin alterar las formaciones rocosas ni la fauna nativa.
+        </li>
+        <li>
+          <strong>Transición hacia la apicultura y agricultura sustentable:</strong> Fomento local de la apicultura mediante la protección de abejas melíferas y nativas en el matorral xerófilo, lo que incentiva la conservación de la flora silvestre (como el orégano y la damiana) al tiempo que produce miel de alta calidad de forma sostenible.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+ <!-- ================= ESTRATEGIAS DE SUSTENTABILIDAD ================= -->
+  <section id="estrategias">
+    <h2>Estrategias de sustentabilidad</h2>
+    <p>Las <strong>estrategias para la preservación del desarrollo sustentable</strong> son acuerdos, planes, políticas y acciones diseñadas por gobiernos, organismos internacionales y comunidades para equilibrar el crecimiento económico, la inclusión social y la conservación del medio ambiente. Su objetivo principal es asegurar que el uso actual de los recursos naturales no comprometa la capacidad de las futuras generaciones para satisfacer sus propias necesidades.</p>
+    <p>Estas estrategias se implementan en tres niveles interconectados: global, estatal (o nacional) y local.</p>
+
+    <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 25px;">
+      
+      <!-- 1. Estrategias Globales -->
+      <div class="card" style="border-top-color: var(--verde-jade);">
+        <h4>1. Estrategias Globales</h4>
+        <p>Son acuerdos internacionales marco que establishcen metas y directrices para que todos los países colaboren en la solución de problemas ambientales y sociales de escala planetaria.</p>
+        <ul style="padding-left: 20px; margin-top: 10px;">
+          <li style="margin-bottom: 8px;"><strong>Agenda 2030 (ONU):</strong> Un plan de acción global que incluye 17 Objetivos de Desarrollo Sostenible (ODS) para erradicar la pobreza, proteger el planeta y asegurar la prosperidad para el año 2030.</li>
+          <li style="margin-bottom: 8px;"><strong>Acuerdo de París:</strong> Un tratado internacional vinculante sobre el cambio climático cuyo objetivo es limitar el calentamiento mundial por debajo de los 2 grados Celsius (preferiblemente a 1.5) en comparación con los niveles preindustriales.</li>
+          <li><strong>Decenio de las Naciones Unidas sobre la Restauración de los Ecosistemas:</strong> Una iniciativa global para prevenir, detener y revertir la degradación de los ecosistemas en todos los continentes y océanos.</li>
+        </ul>
+      </div>
+
+      <!-- 2. Estrategias Estatales / Nacionales -->
+      <div class="card" style="border-top-color: var(--azul-oscuro);">
+        <h4>2. Estrategias Estatales / Nacionales (México)</h4>
+        <p>Son las leyes, programas institucionales y fondos presupuestarios que el gobierno federal y los gobiernos de los estados crean para adaptar los objetivos globales a la realidad de cada región.</p>
+        <ul style="padding-left: 20px; margin-top: 10px;">
+          <li style="margin-bottom: 8px;"><strong>Estrategia Nacional de Biodiversidad de México (ENBIOMEX):</strong> Plan nacional que guía las acciones del país para la conservación, el uso sustentable y el reparto justo de los beneficios derivados de la diversidad biológica.</li>
+          <li style="margin-bottom: 8px;"><strong>Programas de Pago por Servicios Ambientales (PSA) de la CONAFOR:</strong> Mecanismos financieros del gobierno mexicano que otorgan incentivos económicos directos a los dueños de terrenos forestales para asegurar la conservación de los bosques.</li>
+          <li><strong>Áreas Naturales Protegidas (ANP):</strong> Zonas del territorio nacional (como reservas de la biosfera o parques nacionales) sujetas a regímenes especiales de protección para preservar ambientes naturales y ecosistemas frágiles.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- 3. Estrategias Locales -->
+    <div class="card" style="border-top-color: var(--verde-lima); margin-top: 25px;">
+      <h4>3. Estrategias Locales (Aplicadas en Tlaltenango y la Sierra de Morones)</h4>
+      <p>Son las acciones concretas, acuerdos comunitarios y proyectos municipales que ejecutan directamente los habitantes, ejidatarios y autoridades locales en el territorio para proteger su entorno inmediato:</p>
+      
+      <ul style="padding-left: 20px; margin-top: 15px;">
+        <li style="margin-bottom: 12px;">
+          <strong>Acuerdos y brigadas comunitarias de reforestación:</strong> Proyectos locales enfocados en la plantación de especies nativas en zonas degradadas de la Sierra de Morones para recuperar la cobertura forestal de los bosques de pino-encino. Esto ayuda directamente a la recarga de los acuíferos subterráneos y del río Tlaltenango.
+        </li>
+        <li style="margin-bottom: 12px;">
+          <strong>Prevención y combate de incendios forestales:</strong> Organización de comités de vigilancia y brechas cortafuego por parte de ejidatarios de comunidades locales (como Los Sedanos) para proteger la biodiversidad de la sierra frente a la temporada de sequías, evitando la pérdida de la capa de tierra fértil.
+        </li>
+        <li style="margin-bottom: 12px;">
+          <strong>Ecoturismo y conservación comunitaria:</strong> Estrategias de manejo sustentable en sitios de alto valor paisajístico, como la Barranca El Campanario, donde se promueve el turismo de naturaleza regulado para generar ingresos económicos locales sin alterar las formaciones rocosas ni la fauna nativa.
+        </li>
+        <li>
+          <strong>Transición hacia la apicultura y agricultura sustentable:</strong> Fomento local de la apicultura mediante la protección de abejas melíferas y nativas en el matorral xerófilo, lo que incentiva la conservación de la flora silvestre (como el orégano y la damiana) al tiempo que produce miel de alta calidad de forma sostenible.
+        </li>
+      </ul>
+    </div>
+
+    <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #ccc;">
+
+    <!-- ================= ESTRATEGIAS DE SUSTENTABILIDAD ================= -->
+  <section id="estrategias">
+    <h2>Estrategias de sustentabilidad</h2>
+    <p>Las <strong>estrategias para la preservación del desarrollo sustentable</strong> son acuerdos, planes, políticas y acciones diseñadas por gobiernos, organismos internacionales y comunidades para equilibrar el crecimiento económico, la inclusión social y la conservación del medio ambiente. Su objetivo principal es asegurar que el uso actual de los recursos naturales no comprometa la capacidad de las futuras generaciones para satisfacer sus propias necesidades.</p>
+    <p>Estas estrategias se implementan en tres niveles interconectados: global, estatal (o nacional) y local.</p>
+
+    <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 25px;">
+      
+      <!-- 1. Estrategias Globales -->
+      <div class="card" style="border-top-color: var(--verde-jade);">
+        <h4>1. Estrategias Globales</h4>
+        <p>Son acuerdos internacionales marco que establecen metas y directrices para que todos los países colaboren en la solución de problemas ambientales y sociales de escala planetaria.</p>
+        <ul style="padding-left: 20px; margin-top: 10px;">
+          <li style="margin-bottom: 8px;"><strong>Agenda 2030 (ONU):</strong> Un plan de acción global que incluye 17 Objetivos de Desarrollo Sostenible (ODS) para erradicar la pobreza, proteger el planeta y asegurar la prosperidad para el año 2030.</li>
+          <li style="margin-bottom: 8px;"><strong>Acuerdo de París:</strong> Un tratado internacional vinculante sobre el cambio climático cuyo objetivo es limitar el calentamiento mundial por debajo de los 2 grados Celsius (preferiblemente a 1.5) en comparación con los niveles preindustriales.</li>
+          <li><strong>Decenio de las Naciones Unidas sobre la Restauración de los Ecosistemas:</strong> Una iniciativa global para prevenir, detener y revertir la degradación de los ecosistemas en todos los continentes y océanos.</li>
+        </ul>
+      </div>
+
+      <!-- 2. Estrategias Estatales / Nacionales -->
+      <div class="card" style="border-top-color: var(--azul-oscuro);">
+        <h4>2. Estrategias Estatales / Nacionales (México)</h4>
+        <p>Son las leyes, programas institucionales y fondos presupuestarios que el gobierno federal y los gobiernos de los estados crean para adaptar los objetivos globales a la realidad de cada región.</p>
+        <ul style="padding-left: 20px; margin-top: 10px;">
+          <li style="margin-bottom: 8px;"><strong>Estrategia Nacional de Biodiversidad de México (ENBIOMEX):</strong> Plan nacional que guía las acciones del país para la conservación, el uso sustentable y el reparto justo de los beneficios derivados de la diversidad biológica.</li>
+          <li style="margin-bottom: 8px;"><strong>Programas de Pago por Servicios Ambientales (PSA) de la CONAFOR:</strong> Mecanismos financieros del gobierno mexicano que otorgan incentivos económicos directos a los dueños de terrenos forestales para asegurar la conservación de los bosques.</li>
+          <li><strong>Áreas Naturales Protegidas (ANP):</strong> Zonas del territorio nacional (como reservas de la biosfera o parques nacionales) sujetas a regímenes especiales de protección para preservar ambientes naturales y ecosistemas frágiles.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- 3. Estrategias Locales -->
+    <div class="card" style="border-top-color: var(--verde-lima); margin-top: 25px;">
+      <h4>3. Estrategias Locales (Aplicadas en Tlaltenango y la Sierra de Morones)</h4>
+      <p>Son las acciones concretas, acuerdos comunitarios y proyectos municipales que ejecutan directamente los habitantes, ejidatarios y autoridades locales en el territorio para proteger su entorno inmediato:</p>
+      
+      <ul style="padding-left: 20px; margin-top: 15px;">
+        <li style="margin-bottom: 12px;">
+          <strong>Acuerdos y brigadas comunitarias de reforestación:</strong> Proyectos locales enfocados en la plantación de especies nativas en zonas degradadas de la Sierra de Morones para recuperar la cobertura forestal de los bosques de pino-encino. Esto ayuda directamente a la recarga de los acuíferos subterráneos y del río Tlaltenango.
+        </li>
+        <li style="margin-bottom: 12px;">
+          <strong>Prevención y combate de incendios forestales:</strong> Organización de comités de vigilancia y brechas cortafuego por parte de ejidatarios de comunidades locales (como Los Sedanos) para proteger la biodiversidad de la sierra frente a la temporada de sequías, evitando la pérdida de la capa de tierra fértil.
+        </li>
+        <li style="margin-bottom: 12px;">
+          <strong>Ecoturismo y conservación comunitaria:</strong> Estrategias de manejo sustentable en sitios de alto valor paisajístico, como la Barranca El Campanario, donde se promueve el turismo de naturaleza regulado para generar ingresos económicos locales sin alterar las formaciones rocosas ni la fauna nativa.
+        </li>
+        <li>
+          <strong>Transición hacia la apicultura y agricultura sustentable:</strong> Fomento local de la apicultura mediante la protección de abejas melíferas y nativas en el matorral xerófilo, lo que incentiva la conservación de la flora silvestre (como el orégano y la damiana) al tiempo que produce miel de alta calidad de forma sostenible.
+        </li>
+      </ul>
+    </div>
+
+    <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #ccc;">
+
+    <!-- NUEVA SECCIÓN: Los 7 Principios de la Sustentabilidad en Cards -->
+    <h3>Los 7 Principios de la Sustentabilidad</h3>
+    <p>Los <strong>principios de la sustentabilidad</strong> son las reglas fundamentales y éticas que guían la toma de decisiones para asegurar que las acciones humanas no destruyan el equilibrio ecológico del planeta. Funcionan como una brújula para diseñar proyectos, leyes y hábitos cotidianos verdaderamente sostenibles.</p>
+    
+    <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px;">
+      
+      <!-- Principio 1 -->
+      <div class="card" style="border-top-color: var(--azul-oscuro);">
+        <h4 style="color: var(--azul-oscuro);">1. Principio de Precaución</h4>
+        <p>Establece que cuando una actividad humana represente una amenaza de daño grave o irreversible para el medio ambiente o la salud, se deben tomar medidas para evitarlo, incluso si no existe una certeza científica absoluta en ese momento. Es mejor prevenir que lamentar.</p>
+      </div>
+
+      <!-- Principio 2 -->
+      <div class="card" style="border-top-color: var(--verde-jade);">
+        <h4 style="color: var(--verde-jade);">2. Interdependencia</h4>
+        <p>Plantea que nada en el planeta existe de forma aislada. Todos los elementos (el agua, el suelo, el aire, las especies y las sociedades humanas) están profundamente conectados. Lo que afecta a una parte del sistema terminará alterando a todo el conjunto.</p>
+      </div>
+
+      <!-- Principio 3 -->
+      <div class="card" style="border-top-color: var(--verde-lima);">
+        <h4 style="color: var(--verde-lima);">3. Eficiencia y Mesura</h4>
+        <p>Dicta que el uso de los recursos naturales renovables no debe exceder su velocidad de regeneración natural, y que la generación de contaminantes o residuos no debe superar la capacidad de los ecosistemas para absorberlos, procesarlos o neutralizarlos.</p>
+      </div>
+
+      <!-- Principio 4 -->
+      <div class="card" style="border-top-color: #64748b;">
+        <h4 style="color: #64748b;">4. Equidad Intergeneracional</h4>
+        <p>Establece el compromiso ético de utilizar los recursos de la Tierra de tal manera que las futuras generaciones (nuestros hijos y nietos) tengan las mismas o mejores oportunidades de disfrutar de un planeta sano y con recursos suficientes para vivir dignamente.</p>
+      </div>
+
+      <!-- Principio 5 -->
+      <div class="card" style="border-top-color: var(--azul-oscuro);">
+        <h4 style="color: var(--azul-oscuro);">5. Equidad Intrageneracional</h4>
+        <p>Exige justicia social en el presente. Significa que todas las personas que habitan el planeta hoy en día tienen el mismo derecho a acceder a los beneficios del desarrollo, a un entorno limpio y a los recursos básicos, combatiendo activamente la pobreza y la exclusión.</p>
+      </div>
+
+      <!-- Principio 6 -->
+      <div class="card" style="border-top-color: var(--verde-jade);">
+        <h4 style="color: var(--verde-jade);">6. "El que contamina, paga"</h4>
+        <p>Es un principio de responsabilidad económica y legal. Determina que las empresas, gobiernos o individuos que causen un impacto negativo o degradación en el medio ambiente deben asumir el costo financiero total de la reparación, mitigación y limpieza de dicho daño.</p>
+      </div>
+
+      <!-- Principio 7 -->
+      <div class="card" style="border-top-color: var(--verde-lima);">
+        <h4 style="color: var(--verde-lima);">7. Participación y Co-responsabilidad</h4>
+        <p>Sostiene que la transición hacia un mundo sustentable no depende de un solo sector. Requiere la participación activa, democrática e informada de toda la sociedad (ciudadanos, empresas y gobiernos) colaborando juntos en el cuidado del entorno local.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= TIPOS DE ENERGÍA ================= -->
+  <section id="energia">
+    <h2>Tipos de energía</h2>
+    <p>La <strong>energía</strong> es la capacidad que tienen los cuerpos o sistemas para realizar un trabajo, producir cambios en ellos mismos o en su entorno (como modificar su movimiento, posición, temperatura o estructura química). En la naturaleza, la energía no se crea ni se destruye, solo se transforma de una forma a otra. A continuación se detallan cuatro de sus tipos más importantes:</p>
+    
+    <div class="tipos-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px;">
+      
+      <!-- Energía Solar -->
+      <div class="tipo-box">
+        <h4>1. Energía Solar</h4>
+        <p>Es la energía radiante transportada por las ondas electromagnéticas provenientes del Sol (principalmente en forma de luz y calor). Es una fuente de energía renovable, limpia e inagotable.</p>
+        <p style="margin-top: 10px; font-size: 0.95rem;">
+          <strong>Ejemplos cotidianos:</strong> El uso de paneles fotovoltaicos para generar electricidad en los hogares, los calentadores solares de agua y el proceso de fotosíntesis que realizan las plantas para iniciar las cadenas alimenticias.
+        </p>
+      </div>
+
+      <!-- Energía Mecánica -->
+      <div class="tipo-box">
+        <h4>2. Energía Mecánica</h4>
+        <p>Es la energía que posee un cuerpo debido a su movimiento (energía cinética) o a su posición en el espacio respecto a una fuerza, como la gravedad (energía potencial). Define la capacidad de un objeto para desplazarse o interactuar físicamente.</p>
+        <p style="margin-top: 10px; font-size: 0.95rem;">
+          <strong>Ejemplos cotidianos:</strong> El agua que cae con fuerza desde una cascada o presa, una bicicleta en movimiento, el viento que mueve las aspas de un aerogenerador o el mecanismo interno de un reloj de cuerda.
+        </p>
+      </div>
+
+      <!-- Energía Calorífica -->
+      <div class="tipo-box">
+        <h4>3. Energía Calorífica (o Térmica)</h4>
+        <p>Es la energía interna que posee un cuerpo debido al movimiento, vibración y agitación continua de sus átomos y moléculas. A mayor velocidad de movimiento de las partículas, mayor será la temperatura del objeto.</p>
+        <p style="margin-top: 10px; font-size: 0.95rem;">
+          <strong>Ejemplos cotidianos:</strong> El agua hirviendo en una estufa, el calor corporal que emiten los seres vivos, el funcionamiento de un radiador o el calor generado por la fricción al frotar vigorosamente las manos.
+        </p>
+      </div>
+
+      <!-- Energía Química -->
+      <div class="tipo-box">
+        <h4>4. Energía Química</h4>
+        <p>Es la energía potencial almacenada directamente en los enlaces químicos que unen a los átomos y moléculas. Esta energía se libera o se absorbe cuando ocurre una reacción química que rompe o transforma dichos enlaces.</p>
+        <p style="margin-top: 10px; font-size: 0.95rem;">
+          <strong>Ejemplos cotidianos:</strong> La energía que nuestro cuerpo extrae de los alimentos al digerirlos, la combustión de la madera o la gasolina para liberar fuego y movimiento, y las reacciones internas de las baterías de los teléfonos celulares.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= GENERADORES DE ENERGÍA SUSTENTABLE ================= -->
+  <section id="energia-sustentable">
+    <h2>Generadores de energía sustentable</h2>
+    <p class="placeholder">
+        Los sistemas modernos de captación y generación limpia son tecnologías diseñadas para transformar los recursos naturales e inagotables del planeta (como la radiación solar, el viento o la materia orgánica) en energía útil, principalmente electricidad y calor. A diferencia de las plantas de combustibles fósiles, estos sistemas operan con una mínima huella de carbono, descentralizan la infraestructura energética y permiten tanto a industrias como a hogares comunes autoabastecerse de manera limpia y económicamente viable a largo plazo.
+    </p>
+    <div class="card-grid">
+      <div class="card">
+        <h4>Paneles solares fotovoltaicos</h4>
+        <p>
+            <strong>Descripción y funcionamiento:</strong> Dispositivos compuestos por celdas de silicio que captan la radiación solar directa. Mediante el efecto fotovoltaico, los fotones de la luz liberan electrones en el material, generando una corriente eléctrica continua que luego un inversor transforma en corriente alterna para el uso doméstico o comercial.
+            <br><strong>Ventajas:</strong> Es una energía inagotable y silenciosa, requiere muy poco mantenimiento tras su instalación, tiene una vida útil superior a los 25 años y reduce drásticamente el costo de los recibos de luz desde el primer día.
+        </p>
+      </div>
+      <div class="card">
+        <h4>Aerogeneradores (Energía eólica)</h4>
+        <p>
+            <strong>Descripción y funcionamiento:</strong> Estructuras equipadas con grandes aspas que aprovechan la energía cinética del viento. Al soplar el viento, las aspas giran y activan un eje conectado a un multiplicador y a un generador eléctrico interno, transformando el movimiento mecánico en energía eléctrica lista para su distribución.
+            <br><strong>Ventajas:</strong> Es una de las tecnologías más eficientes para la generación a gran escala, no emite gases contaminantes y ocupa un espacio de suelo muy reducido en comparación con otras plantas energéticas, permitiendo actividades paralelas como la agricultura o ganadería en el mismo terreno.
+        </p>
+      </div>
+      <div class="card">
+        <h4>Sistemas alternativos locales</h4>
+        <p>
+            <strong>Opciones viables en la región:</strong> 
+            <br>• <strong>Biodigestores domésticos y agrícolas:</strong> Contenedores herméticos donde las bacterias descomponen estiércol de ganado o desechos orgánicos en condiciones sin oxígeno. Este proceso produce biogás (energía química/calorífica para cocinar o iluminar) y biol, un excelente fertilizante natural para la agricultura local.
+            <br>• <strong>Calentadores solares térmicos:</strong> Sistemas de tubos de vacío que absorben la energía del sol para calentar agua directamente por termosifón, una opción masivamente viable y económica para los hogares de la región.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INDUSTRIA VERDE ================= -->
+  <section id="industria-verde">
+    <h2>Industria verde</h2>
+    <p class="placeholder">
+        La <strong>industria verde</strong> se define como el conjunto de sectores manufactureros y productivos que rediseñan sus operaciones, tecnologías y cadenas de suministro para minimizar de forma sistemática su huella ambiental y mitigar sus impactos ecológicos negativos. Este enfoque transforma el modelo industrial tradicional en un sistema sostenible mediante la adopción de la economía circular, la sustitución de combustibles fósiles por energías limpias y la optimización drástica de materias primas. En lugar de limitarse a limpiar los desechos al final de la producción, la industria verde previene la contaminación desde el diseño original del producto, demostrando que la eficiencia ecológica es el motor clave para la viabilidad económica del futuro.
+    </p>
+    <div class="card-grid" style="margin-top: 20px;">
+    
+    <div class="card">
+      <h4>Pilares Operativos (¿Cómo funciona?)</h4>
+      <p>
+        La transformación hacia una industria verde se sostiene sobre cuatro pilares fundamentales:
+        <br>• <strong>Ecoeficiencia:</strong> Producir más bienes utilizando una menor cantidad de energía, agua y materias primas.
+        <br>• <strong>Sustitución de Materiales:</strong> Reemplazar insumos tóxicos o de alto impacto ambiental por alternativas biodegradables, recicladas o de origen sostenible.
+        <br>• <strong>Cero Residuos (Zero Waste):</strong> Rediseñar los procesos productivos para que los desechos de una etapa se conviertan en la materia prima de otra, eliminando el concepto de "basura".
+        <br>• <strong>Descarbonización:</strong> Implementar sistemas eléctricos basados en fuentes renovables e integrar tecnologías de baja emisión en los procesos térmicos.
+      </p>
+    </div>
+
+    <div class="card">
+      <h4>Estrategias de Rediseño Industrial</h4>
+      <p>
+        Para reducir drásticamente sus impactos negativos, los sectores manufactureros modernos aplican las siguientes metodologías:
+        <br>• <strong>Análisis de Ciclo de Vida (ACV):</strong> Evaluar el impacto ambiental de un producto desde la extracción de su materia prima hasta su desecho final, optimizando cada fase.
+        <br>• <strong>Simbiosis Industrial:</strong> Colaboraciones intersectoriales donde los excedentes de calor, agua o residuos de una fábrica son aprovechados directamente por otra empresa vecina.
+        <br>• <strong>Logística Verde:</strong> Optimización de rutas de transporte, uso de flotas vehiculares híbridas o eléctricas y diseño de empaques compactos para disminuir las emisiones de la distribución.
+      </p>
+    </div>
+
+    <div class="card">
+      <h4>Ventajas Competitivas y Económicas</h4>
+      <p>
+        Adoptar este modelo no solo protege el entorno, sino que genera viabilidad financiera a largo plazo:
+        <br>• <strong>Reducción de Costos Operativos:</strong> El ahorro sistemático en las facturas de agua, luz y gestión de residuos disminuye los gastos de manufactura.
+        <br>• <strong>Cumplimiento Regulatorio Anticipado:</strong> Evita multas y sanciones legales al alinearse estrictamente con las normativas ambientales gubernamentales.
+        <br>• <strong>Acceso a Mercados Verdes:</strong> Abre las puertas a consumidores conscientes y a certificaciones internacionales esenciales para la exportación y el financiamiento sustentable.
+      </p>
+    </div>
+
+  </div>
+  </section>
+
+<section id="definicion-esr">
+  <h2>¿Qué es el Distintivo ESR?</h2>
+  <p>
+    El Distintivo ESR (Empresa Socialmente Responsable) es un reconocimiento otorgado anualmente en México que acredita a las organizaciones como instituciones comprometidas voluntariamente con una gestión sustentable y socialmente responsable. No se trata de una certificación única o una obligación legal, sino de un ejercicio de confianza y mejora continua que demuestra que la empresa integra los impactos económicos, sociales y ambientales en su estrategia de negocio, generando valor compartido para sus inversionistas, colaboradores, clientes y la comunidad en general.
+  </p>
+  <section id="criterios-cemefi">
+  <h2>Criterios de Evaluación (CEMEFI)</h2>
+  <p>
+    El Centro Mexicano para la Filantropía (CEMEFI) y la Alianza por la Responsabilidad Social Empresarial (AliaRSE) evalúan a las empresas postulantes a través de un sistema de diagnóstico basado en evidencias tangibles. Los criterios principales se agrupan en los siguientes ámbitos:
+  </p>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Ética y Gobernabilidad Empresarial</h4>
+      <p>
+        Evalúa la existencia de un código de ética regulado, políticas anticorrupción, transparencia en los informes financieros y mecanismos democráticos para la toma de decisiones justas dentro de la estructura corporativa.
+      </p>
+    </div>
+    <div class="card">
+      <h4>Calidad de Vida en la Empresa</h4>
+      <p>
+        Analiza las condiciones laborales, promoviendo el empleo digno, el respeto a los derechos humanos, la equidad de género, la capacitación continua, la seguridad e higiene, y políticas que permitan un balance óptimo entre la vida familiar y laboral de los trabajadores.
+      </p>
+    </div>
+    <div class="card">
+      <h4>Vinculación con la Comunidad</h4>
+      <p>
+        Mide el impacto positivo y la participación activa de la organización en el desarrollo social, económico y cultural de las comunidades locales donde opera, mediante sinergias, voluntariado corporativo y programas de apoyo vecinal.
+      </p>
+    </div>
+    <div class="card">
+      <h4>Cuidado y Preservación del Medio Ambiente</h4>
+      <p>
+        Examina las políticas destinadas a minimizar la huella ecológica de la empresa. Incluye el uso eficiente de agua y energía, la gestión responsable de residuos, programas de reciclaje, y estrategias para la mitigación del cambio climático.
+      </p>
+    </div>
+  </div>
+</section>
+<section id="compromiso-corporativo">
+  <h2>La Triple Responsabilidad de las Organizaciones Corporativas</h2>
+  <p>
+    Para mantener el Distintivo ESR, las corporaciones modernas deben asumir un compromiso integral que va mucho más allá de la filantropía tradicional o las donaciones económicas:
+  </p>
+  <ul>
+    <li>
+      <strong>Compromiso Ético:</strong> Implica actuar con honestidad e integridad en todas las transacciones comerciales, respetando los contratos, rechazando prácticas de competencia desleal y asegurando una comunicación transparente y verídica hacia los consumidores y proveedores.
+    </li>
+    <li>
+      <strong>Compromiso Social:</strong> Consiste en asumir la responsabilidad por los impactos que la actividad empresarial genera en las personas. Esto incluye erradicar la discriminación interna, proteger los derechos humanos en toda la cadena de suministro y contribuir activamente a disminuir las desigualdades en su entorno social.
+    </li>
+    <li>
+      <strong>Compromiso Ambiental:</strong> Obliga a la organización a adoptar una visión sistémica de la naturaleza, transitando hacia modelos de producción limpia e industria verde. Las empresas se comprometen a respetar los límites de regeneración de los recursos naturales y a invertir en tecnologías sustentables que aseguren la conservación biológica para el futuro.
+    </li>
+  </ul>
+</section>
+</section>
+
+ <section id="productos-ecologicos">
+    <h2>Productos ecológicos</h2>
+    <p class="placeholder">
+        Los <strong>productos ecológicos</strong> (o ecoproductos) son aquellos bienes diseñados, fabricados y distribuidos bajo criterios de sostenibilidad ambiental, aplicando metodologías rigurosas como el <strong>Análisis de Ciclo de Vida (ACV)</strong>. Este enfoque evalúa el impacto ecológico de un objeto desde la extracción de sus materias primas hasta su desecho o reciclaje final ("de la cuna a la tumba"). A diferencia de los productos convencionales —que suelen priorizar el bajo costo inmediato a expensas de una alta huella de carbono, obsolescencia programada y acumulación de residuos—, un ecoproducto reduce drásticamente el consumo de recursos, elimina insumos tóxicos y fomenta la reutilización, demostrando que el consumo cotidiano puede alinearse con los límites del planeta.
+    </p>
+    <div class="card-grid">
+      <div class="card">
+        <h4>Vehículos eléctricos e híbridos</h4>
+        <p>
+            <strong>Eficiencia y emisiones:</strong> Representan la evolución de la movilidad al sustituir o complementar los motores de combustión interna. Los autos eléctricos e híbridos optimizan la eficiencia energética al transformar hasta el 80% de la energía eléctrica de sus baterías en movimiento (frente al escaso 20% de los autos de gasolina). Su uso mitiga drásticamente la contaminación del aire urbano al eliminar las emisiones directas de gases de efecto invernadero (CO2, NOx) y reducir la contaminación auditiva en las ciudades.
+        </p>
+      </div>
+      <div class="card">
+        <h4>Iluminación eficiente (Tecnología LED)</h4>
+        <p>
+            <strong>Evolución y ahorro:</strong> Los diodos emisores de luz (LED) transforman la energía eléctrica directamente en luz con una pérdida mínima de calor, consumiendo hasta un 85% menos de electricidad que los focos incandescentes tradicionales y durando hasta 25 veces más. Su adopción masiva disminuye directamente la demanda sobre las redes eléctricas y las plantas de combustibles fósiles, convirtiéndose en la estrategia de eficiencia energética doméstica más accesible y con un retorno de inversión inmediato.
+        </p>
+      </div>
+      <div class="card">
+        <h4>Computadoras y hardware verde</h4>
+        <p>
+            <strong>Certificación y materiales:</strong> Equipos diseñados bajo normativas de bajo consumo como la certificación <strong>Energy Star</strong>, que garantiza que los componentes (procesadores, fuentes de poder) operen con la máxima eficiencia energética tanto en uso activo como en modo de espera. Además, el hardware verde minimiza el uso de metales pesados tóxicos (como plomo y mercurio), utiliza plásticos reciclados posconsumo en sus carcasas y está estructurado de forma modular para facilitar su reparación, actualización y posterior reciclaje electrónico.
+        </p>
+      </div>
+      <div class="card">
+        <h4>Materiales y empaques biodegradables</h4>
+        <p>
+            <strong>Alternativa circular:</strong> Productos y envases fabricados a partir de biopolímeros derivados de fuentes renovables (como el almidón de maíz o la celulosa) en lugar de plásticos derivados del petróleo. Diseñados bajo la premisa de reintegrarse de forma segura a la naturaleza, reducen el tiempo de degradación de cientos de años a solo unos meses bajo condiciones de compostaje, mitigando la crisis global de acumulación de residuos en el suelo y los océanos.
+        </p>
+      </div>
+    </div>
+  </section>
+  <!-- ================= GESTIÓN DE RESIDUOS ================= -->
+  <section id="gestion-residuos">
+    <h2>Gestión de residuos</h2>
+    <p class="placeholder">
+        La <strong>gestión integral de residuos</strong> es el conjunto de operaciones y políticas coordinadas que abarcan todas las etapas del ciclo de vida de los desechos, diseñadas con el objetivo de minimizar su generación y maximizar su valorización para mitigar el impacto ambiental. Este proceso sistemático inicia con la <strong>separación en origen</strong> (división correcta entre orgánicos, inorgánicos reciclables y no reciclables desde los hogares e industrias), continúa con una <strong>recolección selectiva</strong> y un <strong>transporte adecuado</strong> que evita la dispersión de contaminantes, y concluye en un <strong>destino final responsable</strong> (como el compostaje, el reciclaje industrial o el confinamiento seguro en rellenos sanitarios regulados). Al transitar de un modelo lineal de desecho hacia una gestión integral, se previene la contaminación de las tres esferas del planeta, se evita la infiltración de lixiviados tóxicos en los suelos y se reduce drásticamente la saturación de los vertederos locales.
+    </p>
+
+<!-- Subsecciones para detallar la Gestión de Residuos -->
+  <div class="card-grid" style="margin-top: 20px;">
+    
+    <div class="card">
+      <h4>Etapas de la Gestión Integral</h4>
+      <p>
+        Un sistema eficiente de manejo de residuos se divide en cinco etapas consecutivas y obligatorias:
+        <br>• <strong>Separación en la Fuente:</strong> Clasificación inmediata de los desechos en el momento en que se generan (orgánicos, inorgánicos reciclables, inorgánicos no reciclables y de manejo especial).
+        <br>• <strong>Recolección Selectiva:</strong> Rutas de recolección diferenciadas que evitan que los materiales ya separados se vuelvan a mezclar durante el traslado.
+        <br>• <strong>Clasificación y Valorización:</strong> Procesamiento en centros de acopio donde los materiales reciclables se compactan, limpian y preparan para reintroducirse al ciclo productivo.
+        <br>• <strong>Tratamiento Biológico/Mecánico:</strong> Transformación de la materia orgánica (por ejemplo, mediante el compostaje o biodigestores para generar abono o biogás) y el tratamiento de residuos peligrosos.
+        <br>• <strong>Disposición Final Controlada:</strong> Confinamiento exclusivo de los residuos que no pudieron ser valorizados, utilizando rellenos sanitarios diseñados con geomembranas para evitar que los lixiviados tóxicos contaminen el suelo y los acuíferos subterráneos.
+      </p>
+    </div>
+
+    <div class="card">
+      <h4>La Regla de las 3R Ecológicas</h4>
+      <p>
+        Es la estrategia fundamental para disminuir el volumen de basura y optimizar los recursos desde el consumo:
+        <br>• <strong>Reducir:</strong> Es la etapa más importante. Consiste en simplificar el consumo directo, evitando comprar productos con empaques excesivos, plásticos de un solo uso o bienes innecesarios. Menos consumo es igual a menos basura.
+        <br>• <strong>Reutilizar:</strong> Otorgar una segunda vida útil a los objetos antes de desecharlos (como usar frascos de vidrio para almacenar alimentos o reparar aparatos electrónicos), disminuyendo la demanda de materias primas nuevas.
+        <br>• <strong>Reciclar:</strong> Someter un material usado a un proceso industrial de transformación para convertirlo de nuevo en materia prima útil (como el aluminio, el cartón o ciertos tipos de plástico), cerrando el ciclo de la economía circular.
+      </p>
+    </div>
+
+    <div class="card">
+      <h4>Beneficios del Manejo Responsable</h4>
+      <p>
+        Implementar una correcta gestión de residuos genera impactos positivos inmediatos en el entorno:
+        <br>• <strong>Ambientales:</strong> Reduce la contaminación del aire (evitando la quema de basura), la contaminación visual y la proliferación de lixiviados ácidos en la litósfera.
+        <br>• <strong>Económicos:</strong> Transforma la basura en recursos con valor comercial, creando empleos verdes en plantas de reciclaje y disminuyendo los costos municipales de recolección.
+        <br>• <strong>Sanitarios:</strong> Elimina focos de infección, olores desagradables y la proliferación de fauna nociva (como ratas o mosquitos) que transmiten enfermedades a la población.
+      </p>
+    </div>
+
+  </div>
+  </section>
+
+  <!-- ================= TÉCNICAS DE RECICLADO ================= -->
+  <section id="tecnicas-reciclado">
+    <h2>Técnicas de reciclado</h2>
+    <p class="placeholder">
+        Las <strong>técnicas de reciclado</strong> comprenden los conjuntos de procesos fisicoquímicos e industriales aplicados a los materiales de desecho para recuperar sus componentes básicos y reincorporarlos a nuevas cadenas de valor. Este enfoque mitiga directamente la demanda de recursos vírgenes, reduce el consumo energético industrial en comparación con la manufactura primaria y evita que toneladas de residuos sólidos saturen la litósfera. Al transformar los desechos en materias primas secundarias de calidad óptima, el reciclaje técnico se consolida como uno de los pilares operativos fundamentales de la economía circular.
+    </p>
+    <div class="card-grid">
+      <div class="card">
+        <h4>Reciclaje de electrónicos (E-waste)</h4>
+        <p>
+            <strong>Proceso técnico:</strong> El tratamiento de los desechos electrónicos inicia con un desmantelamiento mecánico manual para separar carcasas, cables y baterías. Posteriormente, las tarjetas de circuito impreso se someten a trituración y a técnicas de separación magnética y por corrientes de Foucault para aislar plásticos y metales comunes. Finalmente, mediante procesos hidrometalúrgicos (lixiviación ácida) y pirometalúrgicos (fundición controlada), se recuperan con alta pureza metales preciosos (oro, plata, cobre) y se confinan de forma segura los metales pesados altamente tóxicos (plomo, cadmio, mercurio) para evitar su dispersión ambiental.
+        </p>
+      </div>
+      <div class="card">
+        <h4>Reciclaje de materiales cotidianos</h4>
+        <p>
+            <strong>Procesos industriales por material:</strong>
+            <br>• <strong>Plásticos (PET):</strong> Se clasifican, lavan para eliminar contaminantes, se trituran en hojuelas y se someten a extrusión térmica para fundirlos y pelletizarlos en resina reciclada apta para nuevos envases o fibras textiles.
+            <br>• <strong>Aluminio:</strong> Se tritura, se limpia magnéticamente y se funde en hornos a alta temperatura para moldear nuevos lingotes. Su reciclaje ahorra hasta un 95% de la energía requerida para producir aluminio primario desde la bauxita.
+            <br>• <strong>Papel y Cartón:</strong> Se mezclan con agua y aditivos químicos para deshacer las fibras (formando pulpa), se pasa por tamices para eliminar tintas o grapas, se blanquea y se prensa para fabricar nuevas bobinas de papel.
+            <br>• <strong>Vidrio:</strong> Se tritura para convertirse en calcín (vidrio molido libre de impurezas), el cual se funde a temperaturas más bajas que las materias primas originales, pudiendo reciclarse de forma infinita sin perder jamás sus propiedades de pureza y resistencia.
+        </p>
+      </div>
+    </div>
+  </section>
+
+<!-- ================= CONSUMO RESPONSABLE ================= -->
+  <section id="consumo-responsable">
+    <h2>Consumo responsable</h2>
+    <p class="placeholder">
+        El <strong>consumo responsable</strong> es una actitud consciente y crítica que reconoce el poder transformador del consumidor para elegir bienes y servicios no solo basándose en su precio o calidad, sino en su impacto ecológico, ético y social a lo largo de todo su ciclo de vida. Implica transitar de un modelo de adquisición impulsivo hacia un consumo reflexivo que prioriza la justicia social, el comercio justo, el respeto a los derechos humanos de los productores y la conservación ambiental. Al ejercer este derecho, el ciudadano deja de ser un agente pasivo de la economía y se convierte en un motor de cambio capaz de moldear las prácticas corporativas globales y locales hacia esquemas verdaderamente sustentables.
+    </p>
+
+    <!-- Subsecciones detalladas de Consumo Responsable -->
+    <div class="card-grid" style="margin-top: 20px;">
+      
+      <div class="card">
+        <h4>El Consumidor ante la Regla de las 3R</h4>
+        <p>
+            Bajo el enfoque del consumo responsable, la tradicional regla de las 3R funciona como una guía de prioridades antes de realizar cualquier transacción:
+            <br>• <strong>Reducir:</strong> Es la acción prioritaria. Implica cuestionar la necesidad real de una compra, rechazando productos con empaques excesivos, plásticos de un solo uso o artículos desechables, disminuyendo así la demanda de recursos naturales desde la raíz.
+            <br>• <strong>Reutilizar:</strong> Consiste en alargar activamente la vida útil de los bienes que ya poseemos antes de reemplazarlos, prefiriendo artículos reparables, recargables o de segunda mano frente a la cultura de "usar y tirar".
+            <br>• <strong>Reciclar:</strong> Al final del ciclo de vida del producto, el consumidor asume la responsabilidad de clasificar adecuadamente sus residuos para que puedan ser reincorporados como materia prima industrial, completando el flujo circular.
+        </p>
+      </div>
+
+      <div class="card">
+        <h4>Criterios para una Compra Consciente</h4>
+        <p>
+            Para practicar el consumo responsable en el día a día, se deben evaluar los siguientes tres ejes fundamentales en cada producto:
+            <br>• <strong>Criterio Ecológico:</strong> Preferir artículos con certificaciones ambientales (como eficiencia energética), de producción orgánica, libres de tóxicos y que generen una baja huella de carbono en su traslado.
+            <br>• <strong>Criterio Social y Ético:</strong> Apoyar a empresas transparentes que garanticen condiciones laborales dignas, equidad de género, ausencia de explotación infantil y que cuenten con distintivos de responsabilidad social.
+            <br>• <strong>Criterio Económico-Local:</strong> Fomentar el comercio local y de proximidad para dinamizar la economía de la comunidad y reducir las emisiones de gases de efecto invernadero vinculadas al transporte de larga distancia.
+        </p>
+      </div>
+
+      <div class="card">
+        <h4>Beneficios del Cambio de Hábito</h4>
+        <p>
+            La adopción de este modelo de vida genera impactos positivos que se reflejan de forma inmediata a nivel global y personal:
+            <br>• <strong>Ahorro Económico Familiar:</strong> Al evitar compras superfluas o productos de baja durabilidad, se optimizan los recursos financieros del hogar.
+            <br>• <strong>Presión de Mercado:</strong> Obliga de forma pacífica a las industrias y corporaciones a rediseñar sus operaciones hacia modelos de industria verde si desean mantener sus niveles de ventas.
+            <br>• <strong>Bienestar Integral:</strong> Fomenta una alimentación más saludable y un estilo de vida consciente, reduciendo de manera directa la saturación de los vertederos y la contaminación de las tres esferas físicas del planeta.
+        </p>
+      </div>
+
+    </div>
+  </section>
+  <!-- ================= MOVILIDAD SOSTENIBLE ================= -->
+  <section id="movilidad-sostenible">
+    <h2>Movilidad sostenible</h2>
+    <p class="placeholder">
+        La <strong>movilidad sostenible</strong> (o movilidad inteligente) es el conjunto de políticas, infraestructuras y hábitos de desplazamiento urbano diseñados para reducir los impactos ambientales, sociales y económicos del transporte. Su objetivo es garantizar que los ciudadanos puedan trasladarse de manera segura, accesible y eficiente, minimizando la dependencia de los vehículos particulares de combustión interna, que representan una de las principales fuentes de emisiones de gases de efecto invernadero y saturación en los centros urbanos. Al priorizar el bienestar de las personas por encima del automóvil, este enfoque transforma el tejido urbano en un entorno más saludable, limpio y equitativo.
+    </p>
+
+    <!-- Subsecciones detalladas de Movilidad Sostenible -->
+    <div class="card-grid" style="margin-top: 20px;">
+      
+      <div class="card">
+        <h4>Movilidad Activa y No Motorizada</h4>
+        <p>
+            Representa la base de la pirámide de la movilidad urbana, enfocada en desplazamientos que dependen exclusivamente de la energía física humana:
+            <br>• <strong>Caminar:</strong> La forma más natural y limpia de traslado para distancias cortas. Requiere calles con banquetas amplias, seguras, iluminadas y libres de obstáculos.
+            <br>• <strong>Uso de Bicicletas y Micromovilidad:</strong> Alternativas altamente eficientes para trayectos medianos. Su éxito radica en el diseño de redes de ciclovías conectadas, zonas de estacionamiento masivo y sistemas de bicicletas compartidas, lo que elimina por completo las emisiones de carbono en el trayecto.
+        </p>
+      </div>
+
+      <div class="card">
+        <h4>Transporte Público Masivo y Eficiente</h4>
+        <p>
+            Es el pilar fundamental para estructurar las grandes ciudades y mitigar el tráfico vehicular a escala masiva:
+            <br>• <strong>Sistemas Colectivos de Alta Capacidad:</strong> Redes de metro, tranvías o sistemas de Autobuses de Rápido Tránsito (BRT) con carriles exclusivos que reducen los tiempos de traslado y optimizan el espacio público.
+            <br>• <strong>Electrificación y Tecnologías Limpias:</strong> La transición de las flotas públicas hacia autobuses eléctricos o de bajas emisiones disminuye radicalmente la contaminación del aire y auditiva en los corredores urbanos más concurridos.
+        </p>
+      </div>
+
+      <div class="card">
+        <h4>Ordenamiento Urbano Inteligente</h4>
+        <p>
+            Estrategias de planeación que resuelven los problemas de movilidad desde su origen geográfico:
+            <br>• <strong>Ciudades de Proximidad:</strong> Modelos de diseño urbano (como el concepto de la "Ciudad de los 15 minutos") donde los servicios básicos, empleos, escuelas y zonas de recreación se encuentran a distancias caminables o ciclables desde el hogar.
+            <br>• <strong>Infraestructura Verde Integrada:</strong> Incorporación de arbolado urbano y corredores biológicos en las vialidades, lo que reduce las islas de calor, amortigua el ruido del entorno y hace los trayectos peatonales mucho más agradables y viables.
+        </p>
+      </div>
+
+    </div>
+  </section>
+ <!-- ================= HUERTOS EN CASA Y AZOTEAS VERDES ================= -->
+  <section id="huertos-azoteas">
+    <h2>Huertos en casa y azoteas verdes</h2>
+    <p class="placeholder">
+        La agricultura urbana y la infraestructura verde residencial representan estrategias clave para transformar los espacios domésticos subutilizados en áreas productivas y ecológicamente activas. Estas prácticas permiten mitigar los impactos del crecimiento urbano, reducen la huella de carbono asociada al transporte de alimentos y devuelven la biodiversidad a las zonas habitacionales, promoviendo la autosuficiencia y la resiliencia climática desde el hogar.
+    </p>
+    <div class="card-grid">
+      <div class="card">
+        <h4>Huertos urbanos y en casa</h4>
+        <p>
+            <strong>Técnicas y soberanía alimentaria:</strong> Consiste en la instalación de sistemas de cultivo a pequeña escala mediante camas de siembra, huertos verticales o macetohuertos, optimizando recursos a través del uso de sustratos orgánicos y riego por goteo doméstico. Esta práctica fomenta la soberanía alimentaria al permitir que las familias produzcan de manera limpia sus propias hortalizas, hierbas aromáticas y frutos libres de pesticidas sintéticos. Además de reducir los costos del gasto familiar, ofrece beneficios personales como la reconexión con los ciclos biológicos de la tierra, la disminución del estrés y la promoción de hábitos de consumo mucho más saludables y conscientes.
+        </p>
+      </div>
+      <div class="card">
+        <h4>Azoteas verdes (Techos vivos)</h4>
+        <p>
+            <strong>Infraestructura y microecosistemas:</strong> Implica la adaptación de las cubiertas de las edificaciones mediante la colocación de un sistema multicapa que incluye geomembranas de impermeabilización, barreras antirraíz, capas de drenaje, sustratos ligeros y vegetación (predominantemente especies de bajo mantenimiento como las suculentas o plantas nativas). Estos techos vivos actúan como un aislante natural que regula la temperatura interna de los hogares, disminuyendo el gasto energético en climatización. Asimismo, filtran y retienen el agua de lluvia reduciendo la saturación de los drenajes urbanos, purifican el aire al capturar material particulado y crean microecosistemas que sirven de refugio y alimento para polinizadores esenciales.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRODUCCIÓN MÁS LIMPIA (PENÚLTIMO) ================= -->
+  <section id="produccion-limpia">
+    <h2>Producción más limpia y procesos ecoeficientes</h2>
+    
+    <h3>Producción más limpia</h3>
+    <p class="placeholder">
+        La <strong>Producción más Limpia (PmL)</strong> es una estrategia ambiental preventiva e integrada que se aplica de manera continua a los procesos, productos y servicios con el objetivo de aumentar la eficiencia ecoeficiente y reducir los riesgos para los seres humanos y el medio ambiente. A diferencia de las tecnologías tradicionales de "fin de tubo" —que tratan los desechos una vez generados—, la PmL interviene desde el origen. Sus principios fundamentales se basan en la <strong>prevención y reducción</strong> de la generación de residuos y emisiones, la <strong>sustitución</strong> de materias primas tóxicas por alternativas biodegradables o seguras, y la <strong>optimización</strong> del uso de la energía y el agua a lo largo de todo el ciclo operativo.
+    </p>
+    
+    <h3>Procesos ecoeficientes</h3>
+    <p class="placeholder">
+        La <strong>ecoeficiencia</strong> se define como el proceso de proporcionar bienes y servicios con precios competitivos que satisfagan las necesidades humanas y aporten calidad de vida, al tiempo que se reduce progresivamente el impacto ecológico y la intensidad de los recursos a lo largo de su ciclo de vida, alineándose con la capacidad de carga estimada del planeta. En términos sencillos, significa <em>"producir más con menos"</em>. 
+        <br><br>
+        <strong>Ejemplos de procesos ecoeficientes:</strong>
+        <br>• <strong>Sistemas de circuito cerrado de agua:</strong> Procesos industriales que filtran, tratan y recirculan el agua utilizada en las etapas de lavado o enfriamiento, logrando reducir el consumo del recurso hídrico hasta en un 90% sin alterar la línea de producción.
+        <br>• <strong>Cogeneración de energía:</strong> Sistemas que aprovechan el calor residual generado por los motores o calderas de una fábrica para producir vapor o electricidad secundaria en el mismo sitio, maximizando el rendimiento del combustible original.
+        <br>• <strong>Rediseño de empaques o desmaterialización:</strong> Modificar la geometría o los materiales de un envase para utilizar un menor gramaje de materia prima (por ejemplo, botellas de PET ultraligeras), reduciendo el costo de manufactura, el uso de resinas y las emisiones asociadas al transporte de carga.
+    </p>
+  </section>
+
+  <!-- ================= GLOSARIO DE TÉRMINOS ================= -->
+  <section id="glosario">
+    <h2>Glosario de Términos Clave</h2>
+    <p class="placeholder">
+        Este glosario reúne los conceptos esenciales para comprender el impacto ambiental, los modelos económicos y las estrategias de consumo responsable en la actualidad.
+    </p>
+
+    <div class="card-grid" style="margin-top: 20px;">
+      
+      <!-- CONCEPTOS DE DESARROLLO -->
+      <div class="card">
+        <h4>Sustentabilidad</h4>
+        <p>
+            Enfoque centrado en la conservación, protección y uso racional de los recursos naturales del planeta. Su objetivo es asegurar que los ecosistemas, el agua y los bosques mantengan su equilibrio ecológico a lo largo del tiempo, protegiendo la naturaleza de la sobreexplotación.
+        </p>
+      </div>
+
+      <div class="card">
+        <h4>Sostenibilidad</h4>
+        <p>
+            Un modelo de desarrollo más amplio que equilibra tres pilares: el cuidado del medio ambiente, la justicia social y la viabilidad económica. Busca asegurar que la humanidad cubra sus necesidades actuales sin comprometer los recursos de las futuras generaciones.
+        </p>
+      </div>
+
+      <!-- CONCEPTOS ECONÓMICOS -->
+      <div class="card">
+        <h4>Externalización de costos</h4>
+        <p>
+            Práctica económica donde una empresa no asume todos los costos reales de su producción, pasando los impactos negativos (como la contaminación o daños a la salud) a la sociedad o al gobierno, ahorrando dinero a costa del bienestar público.
+        </p>
+      </div>
+
+      <div class="card">
+        <h4>Internalización de costos</h4>
+        <p>
+            Estrategia que obliga a las empresas a incluir en sus presupuestos y costos de fabricación el gasto necesario para limpiar, reciclar o mitigar todos los impactos ambientales y sociales que generan sus operaciones.
+        </p>
+      </div>
+
+      <!-- CONCEPTOS DE CONSUMO -->
+      <div class="card">
+        <h4>Obsolescencia programada</h4>
+        <p>
+            El diseño intencional de un producto por parte del fabricante para que deje de funcionar o se vuelva inservible después de un tiempo determinado. Esto obliga al consumidor a tirarlo y comprar uno nuevo, estimulando el consumo masivo de basura.
+        </p>
+      </div>
+
+      <div class="card">
+        <h4>Obsolescencia percibida</h4>
+        <p>
+            Estrategia publicitaria que manipula la psicología del consumidor para hacerle creer que un producto que aún funciona perfectamente ya es viejo, feo o pasó de moda, empujándolo a reemplazarlo por pura tendencia estética.
+        </p>
+      </div>
+
+      <!-- CONCEPTOS AMBIENTALES AGREGADOS -->
+      <div class="card">
+        <h4>Huella de Carbono</h4>
+        <p>
+            La medida que calcula la cantidad total de gases de efecto invernadero que nuestras acciones diarias dejan en la atmósfera, como usar transporte de gasolina, gastar electricidad de fuentes fósiles o consumir productos muy procesados.
+        </p>
+      </div>
+
+      <div class="card">
+        <h4>Comercio Justo</h4>
+        <p>
+            Un modelo comercial ético que garantiza que los productores y trabajadores del campo reciban salarios dignos y operen bajo condiciones seguras y humanas, combatiendo la desigualdad social directamente desde las decisiones de compra.
+        </p>
+      </div>
+
+      <div class="card">
+        <h4>Ecoeficiencia</h4>
+        <p>
+            La práctica empresarial de "producir más con menos". Consiste en optimizar los procesos para entregar productos de calidad reduciendo drásticamente el gasto de agua, luz y materias primas, bajando costos e impacto ambiental al mismo tiempo.
+        </p>
+      </div>
+
+      <div class="card">
+        <h4>Biodegradable</h4>
+        <p>
+            Propiedad de ciertos materiales para descomponerse de forma natural en elementos químicos simples gracias a la acción de bacterias, hongos y el sol, reintegrándose a la tierra en poco tiempo sin acumular basura permanente.
+        </p>
+      </div>
+
+      <div class="card">
+        <h4>Energías Renovables</h4>
+        <p>
+            Fuentes de energía basadas en recursos naturales infinitos o capaces de regenerarse por sí mismos rápidamente, como el sol, el viento o el agua en movimiento. Son la alternativa principal para frenar el calentamiento global.
+        </p>
+      </div>
+
+      <div class="card">
+        <h4>Ciclo de Vida de un Producto</h4>
+        <p>
+            El trayecto completo que recorre cualquier objeto: desde que se extrae la materia prima de la naturaleza para fabricarlo, pasando por su transporte, venta y uso diario, hasta el momento final en que se convierte en residuo o se logra reciclar.
+        </p>
+      </div>
+
+    </div>
+  </section>
+ <section id="apoyos-visuales">
+    <h2>Apoyos visuales (Videos)</h2>
+    <p>A continuación se muestran los recursos audiovisuales seleccionados para reforzar los temas de la materia.</p>
+    
+    <div class="card-grid">
+      <div class="card" style="border-top-color: var(--azul-oscuro);">
+        <div class="video-container">
+          <iframe src="https://www.youtube.com/embed/p1EJBEn3HuQ" title="¿Es demasiado tarde para frenar el cambio climático?" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <h4 style="margin-top: 10px;">¿Es demasiado tarde para frenar el cambio climático?</h4>
+      </div>
+
+      <div class="card" style="border-top-color: var(--verde-jade);">
+        <div class="video-container">
+          <iframe src="https://www.youtube.com/embed/qPOGMBjZDBs" title="El último humano" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <h4 style="margin-top: 10px;">El último humano</h4>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Proyecto SustentaWeb · Desarrollo Sustentable · Tlaltenango de Sánchez Román, Zacatecas
+</footer>
+
+</body>
+</html>
